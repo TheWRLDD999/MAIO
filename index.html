@@ -3,670 +3,207 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#100b20">
 <title>MAIO — Multiple All In One</title>
-
 <style>
 :root{
-  --accent:#a879ff;
-  --text-accent:#d8c2ff;
-  --glass:.17;
-  --blur:26px;
-  --hardware:.9;
-  --circuit:.75;
-  --shadow-alpha:.3;
-  --shadow-size:22px;
-  --text-finish:glass;
-  --panel:rgba(25,21,39,var(--glass));
-  --line:rgba(255,255,255,.22);
-  --white:#f7f3ff;
-  --muted:#b4abc5;
-  --bg:#090711;
+  --accent:#a879ff;--text-accent:#d8c2ff;
+  --glass:.17;--blur:26px;--hardware:.9;--circuit:.75;
+  --shadow-alpha:.3;--shadow-size:22px;
+  --bg:#090711;--white:#f7f3ff;--muted:#b4abc5;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  overflow-x:hidden;
-}
-button,input,select{font:inherit}
-button{color:inherit}
-
-/* DEVICE INTERIOR */
-.hardware{
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  overflow:hidden;
-  pointer-events:none;
-  opacity:var(--hardware);
-  background:
-    radial-gradient(ellipse at 48% 45%,#263044 0%,#111a29 38%,#090d18 78%),
-    #080b12;
-}
-.board-grid{
-  position:absolute;
-  inset:-20%;
-  opacity:.23;
-  background-image:
-    linear-gradient(90deg,rgba(119,153,180,.16) 1px,transparent 1px),
-    linear-gradient(rgba(119,153,180,.13) 1px,transparent 1px);
-  background-size:34px 34px;
-  transform:perspective(800px) rotateX(8deg) scale(1.15);
-}
-.trace{
-  position:absolute;
-  height:2px;
-  background:linear-gradient(90deg,transparent,#547b8b,#9b85c7,#557d8c,transparent);
-  opacity:calc(var(--circuit) * .75);
-  box-shadow:0 0 9px rgba(115,174,202,.45);
-}
-.trace:after{
-  content:"";
-  position:absolute;
-  right:0;
-  top:-3px;
-  width:8px;height:8px;
-  border-radius:50%;
-  background:#b7d9dc;
-  box-shadow:0 0 9px #80c9dc;
-}
-.t1{width:40%;top:19%;left:3%;transform:rotate(12deg)}
-.t2{width:35%;top:35%;right:2%;transform:rotate(-18deg)}
-.t3{width:46%;top:69%;left:0;transform:rotate(-9deg)}
-.t4{width:30%;top:83%;right:5%;transform:rotate(22deg)}
-.t5{width:22%;top:51%;left:15%;transform:rotate(38deg)}
-.t6{width:28%;top:12%;right:10%;transform:rotate(-30deg)}
-
-.hardware-chip{
-  position:absolute;
-  width:190px;height:145px;
-  border-radius:12px;
-  background:
-    linear-gradient(135deg,#606b78,#1c2531 23%,#394653 48%,#121a25 75%,#75818a);
-  border:2px solid #75818c;
-  box-shadow:inset 0 0 0 5px #1b2531,
-    inset 0 0 25px #000,
-    0 18px 38px #000b;
-}
-.hardware-chip:before{
-  content:"";
-  position:absolute;
-  inset:13px;
-  border:1px solid #82919d;
-  border-radius:5px;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 8px,#82909b 9px 10px),
-    linear-gradient(135deg,#151c29,#303c49);
-  box-shadow:inset 0 0 20px #000;
-}
-.hardware-chip:after{
-  content:"";
-  position:absolute;
-  inset:-7px 8px;
-  z-index:-1;
-  background:repeating-linear-gradient(90deg,#a7a9a9 0 3px,transparent 3px 12px);
-  opacity:.7;
-}
-.chip-main{top:28%;left:12%;transform:rotate(-9deg) scale(1.1)}
-.chip-memory{top:67%;right:12%;width:130px;height:95px;transform:rotate(13deg)}
-.chip-small{top:8%;right:24%;width:105px;height:80px;transform:rotate(8deg)}
-
-.shield{
-  position:absolute;
-  width:210px;height:125px;
-  right:5%;top:43%;
-  border-radius:13px;
-  background:linear-gradient(145deg,#aab3b8,#3a454d 28%,#17212c 55%,#88939a);
-  border:2px solid #8e9da6;
-  box-shadow:inset 0 2px 8px #fff8,0 15px 30px #000b;
-  transform:rotate(-13deg);
-}
-.shield:after{
-  content:"";
-  position:absolute;inset:12px;
-  border:1px solid #a9b5bc;
-  border-radius:7px;
-  background:repeating-linear-gradient(0deg,transparent 0 8px,#64727c 9px 10px);
-  opacity:.5;
-}
-.connector{
-  position:absolute;
-  left:3%;bottom:13%;
-  width:190px;height:45px;
-  border-radius:5px;
-  border:3px solid #9c8a60;
-  background:repeating-linear-gradient(90deg,#d4b76d 0 5px,#5b4b30 5px 12px);
-  box-shadow:0 8px 20px #000b,inset 0 0 8px #fff8;
-  transform:rotate(8deg);
-}
-.coil{
-  position:absolute;
-  top:12%;left:45%;
-  width:76px;height:76px;border-radius:50%;
-  border:9px double #8c9aa5;
-  box-shadow:inset 0 0 0 7px #263442,0 7px 20px #000b;
-  background:radial-gradient(circle,#101722 0 35%,#697782 37% 45%,#273541 48%);
-}
-.component{
-  position:absolute;
-  width:27px;height:13px;
-  border-radius:3px;
-  background:linear-gradient(#b7bdc0,#343e49 40%,#101722);
-  border:1px solid #8a949b;
-  box-shadow:0 4px 7px #000a;
-}
-.c1{top:49%;left:5%;transform:rotate(22deg)}
-.c2{top:57%;left:32%;transform:rotate(-12deg)}
-.c3{top:24%;right:8%;transform:rotate(30deg)}
-.c4{bottom:24%;left:50%;transform:rotate(75deg)}
-.c5{bottom:10%;right:33%;transform:rotate(-18deg)}
-.screw{
-  position:absolute;width:15px;height:15px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#e3e5e5,#65727b 40%,#1a222a 75%);
-  border:1px solid #a0a9ad;
-  box-shadow:0 3px 8px #000b;
-}
-.screw:after{
-  content:"";position:absolute;left:3px;top:6px;width:7px;height:2px;
-  background:#303943;transform:rotate(40deg);
-}
-.s1{top:7%;left:6%}.s2{top:55%;right:7%}
-.s3{bottom:6%;left:44%}.s4{top:76%;left:7%}
-.led{
-  position:absolute;width:6px;height:6px;border-radius:50%;
-  background:#8de4da;box-shadow:0 0 12px #67e7e3;
-  opacity:var(--circuit);
-  animation:led 2.8s infinite alternate;
-}
-.l1{top:29%;left:42%}.l2{top:73%;left:67%}
-.l3{top:17%;right:12%}.l4{bottom:20%;left:20%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.hardware{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;opacity:var(--hardware);background:radial-gradient(ellipse at 48% 45%,#263044,#111a29 45%,#090d18 85%)}
+.board-grid{position:absolute;inset:-20%;opacity:.23;background-image:linear-gradient(90deg,#7799b429 1px,transparent 1px),linear-gradient(#7799b422 1px,transparent 1px);background-size:34px 34px}
+.trace{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#547b8b,#9b85c7,#557d8c,transparent);opacity:var(--circuit);box-shadow:0 0 9px #73aeca77}
+.t1{width:40%;top:19%;left:3%;transform:rotate(12deg)}.t2{width:35%;top:35%;right:2%;transform:rotate(-18deg)}.t3{width:46%;top:69%;left:0;transform:rotate(-9deg)}.t4{width:30%;top:83%;right:5%;transform:rotate(22deg)}.t5{width:22%;top:51%;left:15%;transform:rotate(38deg)}.t6{width:28%;top:12%;right:10%;transform:rotate(-30deg)}
+.chip{position:absolute;width:190px;height:145px;border-radius:12px;background:linear-gradient(135deg,#606b78,#1c2531 23%,#394653 48%,#121a25 75%,#75818a);border:2px solid #75818c;box-shadow:inset 0 0 0 5px #1b2531,inset 0 0 25px #000,0 18px 38px #000b}
+.chip:before{content:"";position:absolute;inset:13px;border:1px solid #82919d;border-radius:5px;background:repeating-linear-gradient(90deg,transparent 0 8px,#82909b 9px 10px),linear-gradient(135deg,#151c29,#303c49)}
+.chip1{top:28%;left:12%;transform:rotate(-9deg)}.chip2{top:67%;right:12%;width:130px;height:95px;transform:rotate(13deg)}.chip3{top:8%;right:24%;width:105px;height:80px}
+.shield{position:absolute;width:210px;height:125px;right:5%;top:43%;border-radius:13px;background:linear-gradient(145deg,#aab3b8,#3a454d 28%,#17212c 55%,#88939a);border:2px solid #8e9da6;box-shadow:inset 0 2px 8px #fff8,0 15px 30px #000b;transform:rotate(-13deg)}
+.shield:after{content:"";position:absolute;inset:12px;border:1px solid #a9b5bc;border-radius:7px;background:repeating-linear-gradient(0deg,transparent 0 8px,#64727c 9px 10px)}
+.connector{position:absolute;left:3%;bottom:13%;width:190px;height:45px;border:3px solid #9c8a60;background:repeating-linear-gradient(90deg,#d4b76d 0 5px,#5b4b30 5px 12px);box-shadow:0 8px 20px #000b;transform:rotate(8deg)}
+.coil{position:absolute;top:12%;left:45%;width:76px;height:76px;border-radius:50%;border:9px double #8c9aa5;background:radial-gradient(circle,#101722 0 35%,#697782 37% 45%,#273541 48%);box-shadow:0 7px 20px #000b}
+.component{position:absolute;width:27px;height:13px;border-radius:3px;background:linear-gradient(#b7bdc0,#343e49 40%,#101722);border:1px solid #8a949b;box-shadow:0 4px 7px #000a}
+.c1{top:49%;left:5%;transform:rotate(22deg)}.c2{top:57%;left:32%;transform:rotate(-12deg)}.c3{top:24%;right:8%;transform:rotate(30deg)}.c4{bottom:24%;left:50%;transform:rotate(75deg)}.c5{bottom:10%;right:33%;transform:rotate(-18deg)}
+.screw{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e3e5e5,#65727b 40%,#1a222a 75%);border:1px solid #a0a9ad;box-shadow:0 3px 8px #000b}
+.s1{top:7%;left:6%}.s2{top:55%;right:7%}.s3{bottom:6%;left:44%}.s4{top:76%;left:7%}
+.led{position:absolute;width:6px;height:6px;border-radius:50%;background:#8de4da;box-shadow:0 0 12px #67e7e3;opacity:var(--circuit);animation:led 2.8s infinite alternate}
+.l1{top:29%;left:42%}.l2{top:73%;left:67%}.l3{top:17%;right:12%}.l4{bottom:20%;left:20%}
 @keyframes led{to{opacity:.2;box-shadow:0 0 3px #67e7e3}}
-
-/* GLASS SYSTEM */
-.glass{
-  position:relative;
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.13),transparent 34%,rgba(255,255,255,.035) 70%),
-    rgba(24,21,39,var(--glass));
-  border:1px solid rgba(255,255,255,.22);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.32),
-    inset 0 -1px 1px rgba(255,255,255,.07),
-    0 var(--shadow-size) 45px rgba(0,0,0,var(--shadow-alpha)),
-    0 3px 14px rgba(0,0,0,.2);
-  backdrop-filter:blur(var(--blur)) saturate(175%);
-  -webkit-backdrop-filter:blur(var(--blur)) saturate(175%);
-}
-.glass:before{
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  inset:0;
-  border-radius:inherit;
-  background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 23%,transparent 75%,rgba(255,255,255,.055));
-  opacity:.8;
-}
-.glass-text{
-  color:var(--text-accent);
-  text-shadow:0 0 13px color-mix(in srgb,var(--text-accent),transparent 48%);
-}
-.solid-text{color:var(--white);text-shadow:none}
-
-/* APP LAYOUT */
-.app{
-  width:min(1440px,100%);
-  margin:auto;
-  padding:22px clamp(14px,3vw,42px) 55px;
-  position:relative;
-}
-.topbar{
-  height:70px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;
-  padding:10px 15px 10px 19px;
-  border-radius:22px;
-  z-index:2;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-  width:42px;height:42px;border-radius:14px;
-  display:grid;place-items:center;
-  background:linear-gradient(145deg,#b18aff,#6032a1);
-  box-shadow:0 5px 20px #8b5de755,inset 0 1px 2px #fff9;
-  font-size:22px;font-weight:900;
-}
-.brand-name{font-size:21px;font-weight:850;letter-spacing:2px}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.coin-pill{
-  padding:9px 14px;border-radius:30px;
-  border:1px solid #ffffff25;background:#ffffff0b;
-  font-size:13px;color:#e9d9ff;
-}
-.icon-button{
-  width:43px;height:43px;border-radius:15px;
-  border:1px solid #ffffff3c;
-  background:linear-gradient(145deg,#ffffff26,#ffffff08);
-  backdrop-filter:blur(20px) saturate(180%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  box-shadow:inset 0 1px 1px #ffffff55,0 8px 20px #0005;
-  cursor:pointer;font-size:19px;
-  transition:.25s;
-}
-.icon-button:hover{transform:translateY(-2px);border-color:var(--accent)}
-
-.hero{
-  margin-top:25px;
-  border-radius:27px;
-  padding:clamp(23px,4vw,42px);
-  overflow:hidden;
-}
-.hero-content{position:relative;z-index:1;max-width:720px}
-.eyebrow{
-  color:var(--text-accent);font-size:11px;font-weight:800;
-  letter-spacing:3px;text-transform:uppercase;
-}
-.hero h1{
-  font-size:clamp(34px,6vw,61px);
-  line-height:1.02;margin:12px 0;
-  letter-spacing:-2.5px;
-}
-.hero h1 span{color:var(--accent)}
+.glass{background:linear-gradient(135deg,#ffffff20,transparent 34%,#ffffff09 70%),rgba(24,21,39,var(--glass));border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #ffffff12,0 var(--shadow-size) 45px #000000 var(--shadow-alpha);backdrop-filter:blur(var(--blur)) saturate(175%);-webkit-backdrop-filter:blur(var(--blur)) saturate(175%)}
+.glass-text{color:var(--text-accent);text-shadow:0 0 13px color-mix(in srgb,var(--text-accent),transparent 48%)}
+.app{width:min(1440px,100%);margin:auto;padding:22px clamp(14px,3vw,42px) 55px;position:relative}
+.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:10px 15px 10px 19px;border-radius:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#b18aff,#6032a1);box-shadow:0 5px 20px #8b5de755;font-size:22px;font-weight:900}
+.brand-name{font-size:21px;font-weight:850;letter-spacing:2px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:10px}.coin-pill{padding:9px 14px;border-radius:30px;border:1px solid #ffffff25;background:#ffffff0b;font-size:13px;color:#e9d9ff}
+.icon-button{width:43px;height:43px;border-radius:15px;border:1px solid #ffffff3c;background:linear-gradient(145deg,#ffffff26,#ffffff08);backdrop-filter:blur(20px);box-shadow:inset 0 1px 1px #ffffff55,0 8px 20px #0005;font-size:19px;transition:.25s}.icon-button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.hero{margin-top:25px;border-radius:27px;padding:clamp(23px,4vw,42px);overflow:hidden}.hero-content{max-width:720px}
+.eyebrow{color:var(--text-accent);font-size:11px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(34px,6vw,61px);line-height:1.02;margin:12px 0;letter-spacing:-2.5px}.hero h1 span{color:var(--accent)}
 .hero p{color:#c8bfd6;line-height:1.6;max-width:570px;font-size:14px}
 .hero-bottom{display:flex;gap:10px;align-items:center;margin-top:23px;flex-wrap:wrap}
-.primary-button{
-  padding:12px 19px;border:1px solid #ffffff50;border-radius:14px;
-  background:linear-gradient(135deg,var(--accent),#6240a1);
-  box-shadow:inset 0 1px 1px #ffffff80,0 8px 25px #0005;
-  font-weight:750;cursor:pointer;
-}
+.primary-button{padding:12px 19px;border:1px solid #ffffff50;border-radius:14px;background:linear-gradient(135deg,var(--accent),#6240a1);box-shadow:inset 0 1px 1px #ffffff80,0 8px 25px #0005;font-weight:750}
 .hero-note{font-size:11px;color:var(--muted)}
-
-.toolbar{display:flex;gap:12px;margin:25px 0 15px;align-items:center}
-.search-wrap{
-  flex:1;position:relative;border-radius:16px;overflow:hidden;
-}
-.search-wrap input{
-  width:100%;height:52px;padding:0 18px 0 47px;
-  border:0;outline:none;background:transparent;color:white;
-}
-.search-wrap input::placeholder{color:#b5adbf}
-.search-icon{position:absolute;left:17px;top:15px;opacity:.75}
-.result-count{font-size:11px;color:var(--muted);white-space:nowrap}
-
-.categories{
-  display:flex;gap:9px;overflow-x:auto;padding:3px 1px 12px;
-  scrollbar-width:none;
-}
-.categories::-webkit-scrollbar{display:none}
-.category{
-  flex:none;border-radius:30px;padding:9px 16px;
-  border:1px solid #ffffff22;
-  background:rgba(255,255,255,.055);
-  backdrop-filter:blur(17px);
-  color:#d3cada;font-size:12px;font-weight:650;cursor:pointer;
-  transition:.2s;
-}
-.category.active{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--accent),transparent 25%),rgba(255,255,255,.1));
-  border-color:var(--accent);color:white;
-  box-shadow:inset 0 1px 1px #ffffff55,0 5px 18px #0005;
-}
-.section-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  margin:17px 0 14px;
-}
-.section-heading h2{font-size:17px;margin:0;letter-spacing:.3px}
-.section-heading span{font-size:11px;color:var(--muted)}
-
-.game-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
-  gap:15px;
-}
-.game-card{
-  min-width:0;border-radius:18px;overflow:hidden;
-  background:rgba(12,11,20,.48);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 10px 23px rgba(0,0,0,.48),0 2px 5px #0008;
-  cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;
-}
-.game-card:hover{
-  transform:translateY(-5px);
-  border-color:color-mix(in srgb,var(--accent),white 25%);
-  box-shadow:0 17px 32px #0009,0 0 20px color-mix(in srgb,var(--accent),transparent 85%);
-}
-.game-art{
-  aspect-ratio:1.25/1;
-  display:grid;place-items:center;
-  position:relative;overflow:hidden;
-  background:linear-gradient(145deg,var(--game-a),var(--game-b));
-}
-.game-art:before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 25% 20%,#ffffff35,transparent 35%),
-    linear-gradient(135deg,transparent 45%,#0003);
-}
-.game-art:after{
-  content:"";position:absolute;width:75%;height:75%;
-  border:1px solid #ffffff18;border-radius:50%;
-  box-shadow:0 0 30px #ffffff0b;
-}
-.game-emoji{
-  position:relative;z-index:1;font-size:clamp(37px,5vw,52px);
-  filter:drop-shadow(0 8px 8px #0007);
-}
-.game-info{padding:11px 11px 13px}
-.game-name{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game-category{font-size:10px;color:#aaa1b6;margin-top:5px}
-.game-number{
-  position:absolute;top:8px;left:9px;z-index:2;
-  font-size:9px;color:#ffffffa9;letter-spacing:1px;
-}
+.toolbar{display:flex;gap:12px;margin:25px 0 15px;align-items:center}.search-wrap{flex:1;position:relative;border-radius:16px;overflow:hidden}
+.search-wrap input{width:100%;height:52px;padding:0 18px 0 47px;border:0;outline:none;background:transparent;color:white}.search-wrap input::placeholder{color:#b5adbf}
+.search-icon{position:absolute;left:17px;top:15px}.result-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
+.category{flex:none;border-radius:30px;padding:9px 16px;border:1px solid #ffffff22;background:#ffffff0e;backdrop-filter:blur(17px);color:#d3cada;font-size:12px;font-weight:650}
+.category.active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent),transparent 25%),#ffffff19);border-color:var(--accent);color:white;box-shadow:inset 0 1px 1px #ffffff55,0 5px 18px #0005}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:17px 0 14px}.section-heading h2{font-size:17px;margin:0}.section-heading span{font-size:11px;color:var(--muted)}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px}
+.game-card{min-width:0;border-radius:18px;overflow:hidden;background:#0c0b14a8;border:1px solid #ffffff24;box-shadow:0 10px 23px #0008;cursor:pointer;transition:.22s}
+.game-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 17px 32px #0009,0 0 20px #a879ff22}
+.game-art{aspect-ratio:1.25/1;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--game-a),var(--game-b))}
+.game-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,#ffffff35,transparent 35%),linear-gradient(135deg,transparent 45%,#0003)}
+.game-art:after{content:"";position:absolute;width:75%;height:75%;border:1px solid #ffffff18;border-radius:50%}
+.game-emoji{position:relative;z-index:1;font-size:48px;filter:drop-shadow(0 8px 8px #0007)}
+.game-number{position:absolute;top:8px;left:9px;z-index:2;font-size:9px;color:#ffffffa9;letter-spacing:1px}
+.game-info{padding:11px}.game-name{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-category{font-size:10px;color:#aaa1b6;margin-top:5px}
 .empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted)}
 footer{text-align:center;color:#81788f;font-size:10px;margin-top:35px;letter-spacing:1px}
 
-/* RIGHT SIDE SETTINGS DRAWER */
-.drawer{
-  position:fixed;
-  z-index:20;
-  top:0;right:0;bottom:0;
-  width:min(410px,94vw);
-  padding:20px 19px 28px;
-  overflow-y:auto;
-  border-radius:25px 0 0 25px;
-  border:1px solid rgba(255,255,255,.28);
-  border-right:0;
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.18),transparent 35%),
-    rgba(19,16,32,.62);
-  backdrop-filter:blur(35px) saturate(190%);
-  -webkit-backdrop-filter:blur(35px) saturate(190%);
-  box-shadow:-22px 0 65px rgba(0,0,0,.42),inset 1px 0 1px #ffffff55;
-  transform:translateX(105%);
-  visibility:hidden;
-  transition:transform .48s cubic-bezier(.2,.85,.2,1),visibility .48s;
-}
+/* SETTINGS */
+.drawer{position:fixed;z-index:20;top:0;right:0;bottom:0;width:min(410px,94vw);padding:20px 19px 28px;overflow-y:auto;border-radius:25px 0 0 25px;border:1px solid #ffffff48;border-right:0;background:linear-gradient(145deg,#ffffff2e,transparent 35%),rgba(19,16,32,.68);backdrop-filter:blur(35px) saturate(190%);box-shadow:-22px 0 65px #0007,inset 1px 0 1px #ffffff55;transform:translateX(105%);visibility:hidden;transition:transform .48s cubic-bezier(.2,.85,.2,1),visibility .48s}
 .drawer.open{transform:translateX(0);visibility:visible}
-.drawer-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:3px 0 17px;border-bottom:1px solid #ffffff20;
-}
-.drawer-head h2{font-size:21px;margin:0}
-.drawer-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.close-button{
-  width:37px;height:37px;border-radius:12px;
-  border:1px solid #ffffff35;background:#ffffff12;
-  cursor:pointer;font-size:17px;
-}
-.setting-section{padding:18px 0 4px}
-.setting-section h3{
-  color:var(--text-accent);font-size:10px;letter-spacing:2px;
-  text-transform:uppercase;margin:0 0 13px;
-}
-.setting-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px;margin:13px 0;min-height:31px;
-}
-.setting-label{font-size:12px;font-weight:650}
-.setting-description{font-size:10px;color:var(--muted);margin-top:3px}
-.setting-control{width:47%;max-width:165px}
-.setting-control input[type=range]{width:100%;accent-color:var(--accent)}
-.setting-control select{
-  width:100%;padding:8px 9px;border-radius:10px;
-  border:1px solid #ffffff30;background:#242033;color:white;
-  outline:none;font-size:11px;
-}
-.setting-control input[type=color]{
-  width:100%;height:34px;border:1px solid #ffffff40;
-  border-radius:9px;background:transparent;cursor:pointer;
-}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:3px 0 17px;border-bottom:1px solid #ffffff20}.drawer-head h2{font-size:21px;margin:0}.drawer-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.close-button{width:37px;height:37px;border-radius:12px;border:1px solid #ffffff35;background:#ffffff12;font-size:17px}
+.setting-section{padding:18px 0 4px}.setting-section h3{color:var(--text-accent);font-size:10px;letter-spacing:2px;margin:0 0 13px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:13px 0;min-height:31px}.setting-label{font-size:12px;font-weight:650}.setting-description{font-size:10px;color:var(--muted);margin-top:3px}
+.setting-control{width:47%;max-width:165px}.setting-control input[type=range]{width:100%;accent-color:var(--accent)}
+.setting-control select{width:100%;padding:8px 9px;border-radius:10px;border:1px solid #ffffff30;background:#242033;color:white;font-size:11px}
+.setting-control input[type=color]{width:100%;height:34px;border:1px solid #ffffff40;border-radius:9px;background:transparent}
 .value-label{font-size:10px;color:#cfc4e3;text-align:right}
-.toggle{
-  appearance:none;width:38px;height:22px;border-radius:20px;
-  background:#514b5c;border:1px solid #ffffff30;
-  position:relative;cursor:pointer;transition:.2s;flex:none;
-}
-.toggle:before{
-  content:"";position:absolute;left:3px;top:3px;
-  width:14px;height:14px;border-radius:50%;
-  background:#ddd;transition:.2s;
-}
-.toggle:checked{background:var(--accent)}
-.toggle:checked:before{left:19px;background:white}
-.reset-button{
-  width:100%;padding:11px;border-radius:12px;
-  border:1px solid #ffffff30;background:#ffffff0d;
-  cursor:pointer;font-size:11px;margin-top:15px;
-}
+.toggle{appearance:none;width:38px;height:22px;border-radius:20px;background:#514b5c;border:1px solid #ffffff30;position:relative;transition:.2s;flex:none}
+.toggle:before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#ddd;transition:.2s}
+.toggle:checked{background:var(--accent)}.toggle:checked:before{left:19px;background:white}
+.reset-button{width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff0d;font-size:11px;margin-top:15px}
 .drawer-foot{font-size:10px;color:#a79db4;text-align:center;margin-top:18px}
 
-/* GAME INFORMATION */
-.game-modal{
-  position:fixed;z-index:30;inset:0;
-  display:none;place-items:center;padding:18px;
-  background:rgba(0,0,0,.55);
-  backdrop-filter:blur(8px);
-}
-.game-modal.open{display:grid}
-.game-dialog{
-  width:min(390px,100%);padding:24px;border-radius:23px;
-  text-align:center;
-}
-.modal-emoji{font-size:65px;margin:8px}
-.game-dialog h2{margin:5px 0 8px}
-.game-dialog p{font-size:12px;line-height:1.6;color:#c4bbd1}
-.modal-close{
-  margin-top:15px;padding:10px 20px;border-radius:12px;
-  border:1px solid #ffffff35;background:#ffffff15;cursor:pointer;
-}
-
+/* GAME PLAYER */
+.game-screen{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;background:radial-gradient(ellipse at center,#241b37 0%,#0b0912 75%);padding:clamp(10px,3vw,28px)}
+.game-screen.open{display:flex;align-items:center;justify-content:center}
+.game-window{width:min(850px,100%);padding:clamp(12px,2.5vw,22px);border-radius:25px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.game-title{font-size:19px;font-weight:850;letter-spacing:1px}.game-subtitle{font-size:10px;color:var(--muted);margin-top:3px}
+.game-actions{display:flex;gap:8px}.game-actions button,.game-bottom button{padding:9px 13px;border-radius:11px;border:1px solid #ffffff35;background:#ffffff12;font-size:12px}
+.game-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{flex:1;min-width:75px;padding:9px 12px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff20}
+.stat-label{font-size:9px;color:#b8adc9;letter-spacing:1px}.stat-value{font-size:17px;font-weight:800;margin-top:3px}
+.canvas-wrap{position:relative;width:100%;overflow:hidden;border-radius:15px;border:1px solid #a98bff55;background:#080a14;box-shadow:0 12px 35px #0009}
+#gameCanvas{display:block;width:100%;height:auto;touch-action:none}
+.game-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#080711c9;backdrop-filter:blur(9px);padding:15px}
+.game-overlay.show{display:flex}.overlay-card{max-width:350px}.overlay-card h2{font-size:30px;margin:0 0 8px}.overlay-card p{font-size:13px;color:#c9bed8;line-height:1.5}
+.overlay-card button{padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6240a1);font-weight:800}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.game-hint{font-size:10px;color:#b4abc5}
+.dpad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:4px}
+.dpad button{border:1px solid #ffffff30;border-radius:9px;background:#ffffff13;font-size:17px;touch-action:none}
+.dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}
+.modal{position:fixed;z-index:35;inset:0;display:none;place-items:center;padding:18px;background:#0009;backdrop-filter:blur(8px)}
+.modal.open{display:grid}.dialog{width:min(390px,100%);padding:24px;border-radius:23px;text-align:center}.dialog .emoji{font-size:60px}.dialog h2{margin:8px}.dialog p{font-size:12px;color:#c4bbd1;line-height:1.6}.dialog button{padding:10px 20px;border-radius:12px;border:1px solid #ffffff35;background:#ffffff15}
 @media(max-width:600px){
-  .app{padding:12px 12px 35px}
-  .topbar{height:62px;padding:8px 10px;border-radius:18px}
-  .brand-name{font-size:17px}
-  .brand-sub{font-size:8px}
-  .logo{width:37px;height:37px}
-  .coin-pill{font-size:11px;padding:8px 10px}
-  .hero{margin-top:15px;border-radius:21px}
-  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .game-info{padding:10px}
-  .toolbar{margin-top:18px}
-  .result-count{display:none}
-  .drawer{border-radius:22px 0 0 22px;padding:17px 16px}
+ .app{padding:12px 12px 35px}.topbar{height:62px;padding:8px 10px;border-radius:18px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.logo{width:37px;height:37px}.coin-pill{font-size:11px;padding:8px 10px}
+ .hero{margin-top:15px;border-radius:21px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.result-count{display:none}.drawer{border-radius:22px 0 0 22px;padding:17px 16px}
+ .game-screen{padding:8px}.game-window{padding:10px;border-radius:17px}.game-title{font-size:16px}.game-actions button{padding:8px}.game-hint{max-width:190px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
+
 <div class="hardware" aria-hidden="true">
-  <div class="board-grid"></div>
-  <div class="trace t1"></div><div class="trace t2"></div>
-  <div class="trace t3"></div><div class="trace t4"></div>
-  <div class="trace t5"></div><div class="trace t6"></div>
-  <div class="hardware-chip chip-main"></div>
-  <div class="hardware-chip chip-memory"></div>
-  <div class="hardware-chip chip-small"></div>
-  <div class="shield"></div><div class="connector"></div><div class="coil"></div>
-  <div class="component c1"></div><div class="component c2"></div>
-  <div class="component c3"></div><div class="component c4"></div>
-  <div class="component c5"></div>
-  <div class="screw s1"></div><div class="screw s2"></div>
-  <div class="screw s3"></div><div class="screw s4"></div>
-  <div class="led l1"></div><div class="led l2"></div>
-  <div class="led l3"></div><div class="led l4"></div>
+ <div class="board-grid"></div>
+ <div class="trace t1"></div><div class="trace t2"></div><div class="trace t3"></div><div class="trace t4"></div><div class="trace t5"></div><div class="trace t6"></div>
+ <div class="chip chip1"></div><div class="chip chip2"></div><div class="chip chip3"></div>
+ <div class="shield"></div><div class="connector"></div><div class="coil"></div>
+ <div class="component c1"></div><div class="component c2"></div><div class="component c3"></div><div class="component c4"></div><div class="component c5"></div>
+ <div class="screw s1"></div><div class="screw s2"></div><div class="screw s3"></div><div class="screw s4"></div>
+ <div class="led l1"></div><div class="led l2"></div><div class="led l3"></div><div class="led l4"></div>
 </div>
 
 <main class="app">
-  <header class="topbar glass">
-    <div class="brand">
-      <div class="logo">M</div>
-      <div>
-        <div class="brand-name glass-text">MAIO</div>
-        <div class="brand-sub">MULTIPLE ALL IN ONE</div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <div class="coin-pill">✦ <span id="coinCount">0</span></div>
-      <button class="icon-button" id="settingsButton" aria-label="Open settings">⚙</button>
-    </div>
-  </header>
-
-  <section class="hero glass">
-    <div class="hero-content">
-      <div class="eyebrow">YOUR ARCADE. YOUR WORLD.</div>
-      <h1>Play something<br><span>different.</span></h1>
-      <p>Fifty games. One place. Jump between arcade challenges, racing, puzzles and more — all inside MAIO.</p>
-      <div class="hero-bottom">
-        <button class="primary-button" id="randomButton">✦ Surprise me</button>
-        <span class="hero-note">50 games in one collection</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="toolbar">
-    <div class="search-wrap glass">
-      <span class="search-icon">⌕</span>
-      <input id="searchInput" type="search" placeholder="Find your next game..." autocomplete="off">
-    </div>
-    <div class="result-count" id="resultCount">50 games</div>
+ <header class="topbar glass">
+  <div class="brand"><div class="logo">M</div><div><div class="brand-name glass-text">MAIO</div><div class="brand-sub">MULTIPLE ALL IN ONE</div></div></div>
+  <div class="top-actions"><div class="coin-pill">✦ <span id="coinCount">0</span></div><button class="icon-button" id="settingsButton">⚙</button></div>
+ </header>
+ <section class="hero glass">
+  <div class="hero-content">
+   <div class="eyebrow">YOUR ARCADE. YOUR WORLD.</div>
+   <h1>Play something<br><span>different.</span></h1>
+   <p>Fifty games. One place. Jump between arcade challenges, racing, puzzles and more — all inside MAIO.</p>
+   <div class="hero-bottom"><button class="primary-button" id="randomButton">✦ Surprise me</button><span class="hero-note">50 games in one collection</span></div>
   </div>
-
-  <nav class="categories" id="categories"></nav>
-
-  <div class="section-heading">
-    <h2 class="glass-text" id="sectionTitle">All games</h2>
-    <span>THE MAIO COLLECTION</span>
-  </div>
-
-  <section class="game-grid" id="gameGrid"></section>
-  <footer>MAIO · MULTIPLE ALL IN ONE · BUILT FOR PLAY</footer>
+ </section>
+ <div class="toolbar"><div class="search-wrap glass"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Find your next game..." autocomplete="off"></div><div class="result-count" id="resultCount">50 games</div></div>
+ <nav class="categories" id="categories"></nav>
+ <div class="section-heading"><h2 class="glass-text" id="sectionTitle">All games</h2><span>THE MAIO COLLECTION</span></div>
+ <section class="game-grid" id="gameGrid"></section>
+ <footer>MAIO · MULTIPLE ALL IN ONE · BUILT FOR PLAY</footer>
 </main>
 
-<!-- Settings drawer: deliberately no full-screen backdrop -->
-<aside class="drawer" id="settingsDrawer" aria-label="Settings" aria-hidden="true">
-  <div class="drawer-head">
-    <div>
-      <h2 class="glass-text">Settings</h2>
-      <p>Make MAIO feel like yours.</p>
-    </div>
-    <button class="close-button" id="closeSettings" aria-label="Close settings">✕</button>
-  </div>
-
-  <section class="setting-section">
-    <h3>Appearance</h3>
-    <div class="setting-row">
-      <div><div class="setting-label">Theme</div><div class="setting-description">Choose your interface theme</div></div>
-      <div class="setting-control">
-        <select id="themeSetting">
-          <option value="dark">Dark</option>
-          <option value="light">Light</option>
-          <option value="system">System</option>
-        </select>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Glass intensity</div><div class="setting-description">Clear to frosted</div></div>
-      <div class="setting-control">
-        <input type="range" id="glassSetting" min="5" max="55" value="17">
-        <div class="value-label" id="glassValue">17%</div>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Glass blur</div><div class="setting-description">Background refraction effect</div></div>
-      <div class="setting-control">
-        <input type="range" id="blurSetting" min="4" max="45" value="26">
-        <div class="value-label" id="blurValue">26px</div>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Accent colour</div><div class="setting-description">Interface highlight colour</div></div>
-      <div class="setting-control"><input type="color" id="accentSetting" value="#a879ff"></div>
-    </div>
-  </section>
-
-  <section class="setting-section">
-    <h3>Text styling</h3>
-    <div class="setting-row">
-      <div><div class="setting-label">Text finish</div><div class="setting-description">Glass or solid lettering</div></div>
-      <div class="setting-control">
-        <select id="textStyleSetting">
-          <option value="glass">Glass text</option>
-          <option value="solid">Solid text</option>
-        </select>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Text colour</div><div class="setting-description">Headings and highlights</div></div>
-      <div class="setting-control"><input type="color" id="textColorSetting" value="#d8c2ff"></div>
-    </div>
-  </section>
-
-  <section class="setting-section">
-    <h3>Device interior</h3>
-    <div class="setting-row">
-      <div><div class="setting-label">Hardware visibility</div><div class="setting-description">Show the components beneath</div></div>
-      <div class="setting-control">
-        <input type="range" id="hardwareSetting" min="0" max="100" value="90">
-        <div class="value-label" id="hardwareValue">90%</div>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Circuit lighting</div><div class="setting-description">Glow from the board</div></div>
-      <div class="setting-control">
-        <input type="range" id="circuitSetting" min="0" max="100" value="75">
-        <div class="value-label" id="circuitValue">75%</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="setting-section">
-    <h3>Experience</h3>
-    <div class="setting-row">
-      <div><div class="setting-label">Animations</div><div class="setting-description">Interface movement and effects</div></div>
-      <input class="toggle" type="checkbox" id="animationSetting" checked>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Interface sounds</div><div class="setting-description">Sound effects when available</div></div>
-      <input class="toggle" type="checkbox" id="soundSetting">
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-label">Thumbnail size</div><div class="setting-description">Game card layout</div></div>
-      <div class="setting-control">
-        <select id="thumbnailSetting">
-          <option value="compact">Compact</option>
-          <option value="normal" selected>Normal</option>
-          <option value="large">Large</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <button class="reset-button" id="resetSettings">Reset all settings</button>
-  <div class="drawer-foot">YOUR SETTINGS ARE SAVED ON THIS DEVICE</div>
+<aside class="drawer" id="settingsDrawer">
+ <div class="drawer-head"><div><h2 class="glass-text">Settings</h2><p>Make MAIO feel like yours.</p></div><button class="close-button" id="closeSettings">✕</button></div>
+ <section class="setting-section"><h3>Appearance</h3>
+  <div class="setting-row"><div><div class="setting-label">Glass intensity</div><div class="setting-description">Clear to frosted</div></div><div class="setting-control"><input type="range" id="glassSetting" min="5" max="55" value="17"><div class="value-label" id="glassValue">17%</div></div></div>
+  <div class="setting-row"><div><div class="setting-label">Glass blur</div><div class="setting-description">Background refraction effect</div></div><div class="setting-control"><input type="range" id="blurSetting" min="4" max="45" value="26"><div class="value-label" id="blurValue">26px</div></div></div>
+  <div class="setting-row"><div><div class="setting-label">Accent colour</div></div><div class="setting-control"><input type="color" id="accentSetting" value="#a879ff"></div></div>
+ </section>
+ <section class="setting-section"><h3>Text styling</h3>
+  <div class="setting-row"><div><div class="setting-label">Text finish</div></div><div class="setting-control"><select id="textStyleSetting"><option value="glass">Glass text</option><option value="solid">Solid text</option></select></div></div>
+  <div class="setting-row"><div><div class="setting-label">Text colour</div></div><div class="setting-control"><input type="color" id="textColorSetting" value="#d8c2ff"></div></div>
+ </section>
+ <section class="setting-section"><h3>Device interior</h3>
+  <div class="setting-row"><div><div class="setting-label">Hardware visibility</div></div><div class="setting-control"><input type="range" id="hardwareSetting" min="0" max="100" value="90"><div class="value-label" id="hardwareValue">90%</div></div></div>
+  <div class="setting-row"><div><div class="setting-label">Circuit lighting</div></div><div class="setting-control"><input type="range" id="circuitSetting" min="0" max="100" value="75"><div class="value-label" id="circuitValue">75%</div></div></div>
+ </section>
+ <section class="setting-section"><h3>Experience</h3>
+  <div class="setting-row"><div><div class="setting-label">Animations</div></div><input class="toggle" type="checkbox" id="animationSetting" checked></div>
+  <div class="setting-row"><div><div class="setting-label">Interface sounds</div></div><input class="toggle" type="checkbox" id="soundSetting"></div>
+  <div class="setting-row"><div><div class="setting-label">Thumbnail size</div></div><div class="setting-control"><select id="thumbnailSetting"><option value="compact">Compact</option><option value="normal" selected>Normal</option><option value="large">Large</option></select></div></div>
+ </section>
+ <button class="reset-button" id="resetSettings">Reset all settings</button>
+ <div class="drawer-foot">YOUR SETTINGS ARE SAVED ON THIS DEVICE</div>
 </aside>
 
-<div class="game-modal" id="gameModal">
-  <div class="game-dialog glass">
-    <div class="modal-emoji" id="modalEmoji">🎮</div>
-    <h2 id="modalTitle">Game title</h2>
-    <p id="modalDescription">Game details.</p>
-    <p>More gameplay is being built for the MAIO collection. This card is ready for its game when we build it.</p>
-    <button class="modal-close" id="modalClose">Close</button>
+<!-- Shared game player -->
+<section class="game-screen" id="gameScreen">
+ <div class="game-window glass">
+  <div class="game-top">
+   <div><div class="game-title glass-text" id="playTitle">PAK999</div><div class="game-subtitle">MAIO GAME ENGINE</div></div>
+   <div class="game-actions"><button id="pauseButton">Ⅱ Pause</button><button id="exitButton">✕ Exit</button></div>
   </div>
-</div>
+  <div class="game-stats">
+   <div class="stat"><div class="stat-label">SCORE</div><div class="stat-value" id="scoreValue">0</div></div>
+   <div class="stat"><div class="stat-label">BEST</div><div class="stat-value" id="bestValue">0</div></div>
+   <div class="stat"><div class="stat-label">LIVES</div><div class="stat-value" id="livesValue">♥ ♥ ♥</div></div>
+   <div class="stat"><div class="stat-label">COINS</div><div class="stat-value" id="gameCoins">0</div></div>
+  </div>
+  <div class="canvas-wrap">
+   <canvas id="gameCanvas" width="680" height="520"></canvas>
+   <div class="game-overlay" id="gameOverlay"><div class="overlay-card"><h2 id="overlayTitle">Paused</h2><p id="overlayText">Take a breather.</p><button id="overlayButton">Resume</button></div></div>
+  </div>
+  <div class="game-bottom">
+   <div class="game-hint">Move with WASD or arrow keys. Collect the glowing energy orbs!</div>
+   <div class="dpad">
+    <button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="modal" id="infoModal"><div class="dialog glass"><div class="emoji" id="infoEmoji">🎮</div><h2 id="infoTitle">Game</h2><p id="infoText">This game is coming soon.</p><button id="infoClose">Close</button></div></div>
 
 <script>
+/* =========================================================
+   MAIO GAME LIST — exactly 50 games
+========================================================= */
 const games=[
 ["Pak999","Arcade","💜","#39234f,#171729"],
 ["Neon Drift","Racing","🏎️","#253c66,#101b38"],
@@ -693,7 +230,7 @@ const games=[
 ["Word Blitz","Puzzle","🔤","#416a77,#1b3541"],
 ["Number Rush","Puzzle","🔢","#56558b,#252347"],
 ["Rhythm Reactor","Arcade","🎵","#70416e,#351d39"],
-["Shadow Runner","Action","🌑","#444052,#1d1b2a"],
+["Shadow Runner","Action","🌑","#444052","#1d1b2a"],
 ["Portal Jump","Arcade","🌀","#405b83,#1b2943"],
 ["Minefield","Puzzle","💣","#5c5746,#302b22"],
 ["Star Catcher","Arcade","⭐","#5d5484,#282343"],
@@ -708,7 +245,7 @@ const games=[
 ["Sky Hopper","Arcade","☁️","#557b9b,#263c58"],
 ["Treasure Drop","Arcade","💰","#79622e,#3d2d16"],
 ["Circuit Connect","Puzzle","🔌","#426b69,#1c3938"],
-["Ghostlight","Action","👻","#5d4c78,#29203f"],
+["Ghostlight","Action","👻","#5d4c78","#29203f"],
 ["Pixel Soccer","Sports","⚽","#47744c,#203c25"],
 ["Pocket Basketball","Sports","🏀","#855334,#422719"],
 ["Battle Bricks","Puzzle","🧩","#62517c,#2d2345"],
@@ -720,203 +257,375 @@ const games=[
 ["Infinity Climb","Arcade","♾️","#51427d,#241d42"]
 ];
 
-const categories=["All","Arcade","Action","Puzzle","Racing","Sports"];
-let activeCategory="All";
-let settings={};
-const defaults={
-  theme:"dark",glass:17,blur:26,accent:"#a879ff",
-  textStyle:"glass",textColor:"#d8c2ff",
-  hardware:90,circuit:75,animations:true,sound:false,thumbnail:"normal"
-};
-const $=id=>document.getElementById(id);
-
-function loadSettings(){
-  try{
-    settings={...defaults,...JSON.parse(localStorage.getItem("maio-settings-v1")||"{}")};
-  }catch(e){settings={...defaults}}
-  applySettings();
-  syncControls();
-}
-function saveSettings(){
-  localStorage.setItem("maio-settings-v1",JSON.stringify(settings));
-}
-function applySettings(){
-  const root=document.documentElement;
-  root.style.setProperty("--glass",settings.glass/100);
-  root.style.setProperty("--blur",settings.blur+"px");
-  root.style.setProperty("--hardware",settings.hardware/100);
-  root.style.setProperty("--circuit",settings.circuit/100);
-  root.style.setProperty("--accent",settings.accent);
-  root.style.setProperty("--text-accent",settings.textColor);
-
-  // Frostier glass creates deeper card and panel shadows.
-  const frost=settings.glass/55;
-  root.style.setProperty("--shadow-alpha",(0.12+frost*.36).toFixed(2));
-  root.style.setProperty("--shadow-size",(10+frost*25)+"px");
-
-  document.body.classList.toggle("solid-text",settings.textStyle==="solid");
-  document.body.classList.toggle("no-animations",!settings.animations);
-  document.body.classList.toggle("light-theme",settings.theme==="light");
-  if(settings.theme==="light"){
-    document.body.style.setProperty("--bg","#d8d6e0");
-    document.body.style.setProperty("--white","#171322");
-    document.body.style.setProperty("--muted","#635c70");
-  }else{
-    document.body.style.setProperty("--bg","#090711");
-    document.body.style.setProperty("--white","#f7f3ff");
-    document.body.style.setProperty("--muted","#b4abc5");
+/* =========================================================
+   SHARED ENGINE
+   Games register themselves in GameModules.
+========================================================= */
+const GameModules={};
+const Engine={
+ active:null,instance:null,running:false,paused:false,last:0,raf:0,
+ score:0,lives:3,coins:0,best:0,
+ get save(){try{return JSON.parse(localStorage.getItem("maio-engine-save-v1")||"{}")}catch(e){return {}}},
+ persist(){
+  const data=this.save;
+  data.coins=this.coins;
+  localStorage.setItem("maio-engine-save-v1",JSON.stringify(data));
+ },
+ start(gameId){
+  const module=GameModules[gameId];
+  if(!module){showInfo(games.findIndex(g=>g[0]===gameId));return}
+  this.stop();
+  this.active=gameId;this.score=0;this.lives=3;this.coins=0;
+  this.best=this.save["best_"+gameId]||0;
+  $("playTitle").textContent=gameId.toUpperCase();
+  $("gameScreen").classList.add("open");
+  $("gameOverlay").classList.remove("show");
+  $("pauseButton").textContent="Ⅱ Pause";
+  this.updateHUD();
+  const ctx=$("gameCanvas").getContext("2d");
+  this.instance=module.create({
+   canvas:$("gameCanvas"),ctx,
+   setScore:n=>{this.score=n;this.updateHUD()},
+   setLives:n=>{this.lives=n;this.updateHUD()},
+   addCoins:n=>{this.coins+=n;this.updateHUD()},
+   finish:won=>this.finish(won)
+  });
+  this.running=true;this.paused=false;this.last=0;
+  this.raf=requestAnimationFrame(t=>this.frame(t));
+ },
+ frame(time){
+  if(!this.running)return;
+  const dt=Math.min((time-this.last)/1000||0,.05);this.last=time;
+  if(!this.paused&&this.instance){
+   this.instance.update(dt);
+   this.instance.draw();
   }
-  document.querySelectorAll(".glass-text").forEach(el=>{
-    el.classList.toggle("solid-text",settings.textStyle==="solid");
-  });
-  document.querySelectorAll(".game-card").forEach(el=>{
-    el.style.transition=settings.animations?"":"none";
-  });
-  const grid=$("gameGrid");
-  grid.style.gridTemplateColumns=settings.thumbnail==="compact"
-    ?"repeat(auto-fill,minmax(125px,1fr))"
-    :settings.thumbnail==="large"
-    ?"repeat(auto-fill,minmax(185px,1fr))":"";
+  this.raf=requestAnimationFrame(t=>this.frame(t));
+ },
+ updateHUD(){
+  $("scoreValue").textContent=this.score;
+  $("bestValue").textContent=Math.max(this.best,this.score);
+  $("livesValue").textContent="♥ ".repeat(Math.max(0,this.lives)).trim()||"—";
+  $("gameCoins").textContent=this.coins;
+  $("coinCount").textContent=this.save.coins||0;
+ },
+ finish(won){
+  if(!this.running)return;
+  this.paused=true;
+  const data=this.save;
+  const oldBest=data["best_"+this.active]||0;
+  if(this.score>oldBest)data["best_"+this.active]=this.score;
+  data.coins=(data.coins||0)+this.coins;
+  localStorage.setItem("maio-engine-save-v1",JSON.stringify(data));
+  this.best=data["best_"+this.active]||0;
+  this.updateHUD();
+  $("overlayTitle").textContent=won?"YOU DID IT!":"GAME OVER";
+  $("overlayText").textContent=won?"Maze cleared! Your score has been saved.":"Good run! Your best score has been saved.";
+  $("overlayButton").textContent="Play again";
+  $("overlayButton").dataset.action="restart";
+  $("gameOverlay").classList.add("show");
+ },
+ pause(){
+  if(!this.running||this.paused)return;
+  this.paused=true;
+  $("overlayTitle").textContent="PAUSED";
+  $("overlayText").textContent="Your game is waiting right here.";
+  $("overlayButton").textContent="Resume";
+  $("overlayButton").dataset.action="resume";
+  $("gameOverlay").classList.add("show");
+  $("pauseButton").textContent="▶ Resume";
+ },
+ resume(){
+  if(!this.running)return;
+  this.paused=false;
+  $("gameOverlay").classList.remove("show");
+  $("pauseButton").textContent="Ⅱ Pause";
+  this.last=0;
+ },
+ stop(){
+  this.running=false;this.paused=false;
+  if(this.raf)cancelAnimationFrame(this.raf);
+  if(this.instance&&this.instance.destroy)this.instance.destroy();
+  this.instance=null;
+  if($("gameScreen"))$("gameScreen").classList.remove("open");
+ },
+ togglePause(){this.paused?this.resume():this.pause()}
+};
+
+/* =========================================================
+   GAME MODULE 01 — PAK999
+   Original maze-chase gameplay.
+   Power-ups are fictional glowing energy orbs.
+========================================================= */
+GameModules.Pak999={
+ create(api){
+  const W=17,H=13,T=40;
+  const canvas=api.canvas,ctx=api.ctx;
+  const grid=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>
+   x===0||y===0||x===W-1||y===H-1?1:0));
+  const addWall=(x,y)=>{if(x>0&&x<W-1&&y>0&&y<H-1)grid[y][x]=1};
+  // Interior maze sections with deliberate openings.
+  for(let y=2;y<=9;y++)if(y!==5)addWall(4,y);
+  for(let y=1;y<=5;y++)if(y!==3)addWall(8,y);
+  for(let y=2;y<=10;y++)if(y!==6)addWall(12,y);
+  for(let x=2;x<=6;x++)if(x!==4)addWall(x,4);
+  for(let x=5;x<=10;x++)if(x!==8)addWall(x,8);
+  for(let x=10;x<=14;x++)if(x!==12)addWall(x,6);
+
+  const player={x:1,y:1,dir:"right",next:"right"};
+  const enemyStarts=[[15,1],[1,11],[15,11]];
+  const enemies=enemyStarts.map((p,i)=>({x:p[0],y:p[1],id:i,dir:"left"}));
+  const dots=new Set();
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+   if(!grid[y][x]&&!(x===1&&y===1)&&!enemyStarts.some(p=>p[0]===x&&p[1]===y))dots.add(x+","+y);
+  }
+  const power=new Set(["1,11","15,1","15,11","8,6"]);
+  let powered=0,playerTimer=0,enemyTimer=0,flash=0,alive=true;
+  const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+  const key=(x,y)=>x+","+y;
+  const open=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&!grid[y][x];
+  function move(entity,dir){
+   const d=dirs[dir];if(!d)return false;
+   const nx=entity.x+d[0],ny=entity.y+d[1];
+   if(!open(nx,ny))return false;
+   entity.x=nx;entity.y=ny;entity.dir=dir;return true;
+  }
+  function collect(){
+   const k=key(player.x,player.y);
+   if(dots.delete(k)){api.setScore(currentScore+=10)}
+   if(power.delete(k)){
+    powered=7;api.setScore(currentScore+=50);
+   }
+   if(dots.size===0)api.finish(true);
+  }
+  let currentScore=0;
+  function collide(){
+   for(const enemy of enemies){
+    if(enemy.x===player.x&&enemy.y===player.y){
+     if(powered>0){
+      enemy.x=enemyStarts[enemy.id][0];enemy.y=enemyStarts[enemy.id][1];
+      api.setScore(currentScore+=100);
+     }else{
+      api.setLives(--lives);
+      if(lives<=0){api.finish(false);return}
+      player.x=1;player.y=1;player.dir="right";player.next="right";
+      powered=0;
+      enemies.forEach((e,i)=>{e.x=enemyStarts[i][0];e.y=enemyStarts[i][1]});
+     }
+    }
+   }
+  }
+  let lives=3;
+  function enemyMove(enemy){
+   const choices=Object.keys(dirs).filter(d=>{
+    const nx=enemy.x+dirs[d][0],ny=enemy.y+dirs[d][1];
+    return open(nx,ny);
+   });
+   if(!choices.length)return;
+   // Usually move towards the player, with some unpredictability.
+   choices.sort((a,b)=>{
+    const da=dirs[a],db=dirs[b];
+    const distA=Math.abs(enemy.x+da[0]-player.x)+Math.abs(enemy.y+da[1]-player.y);
+    const distB=Math.abs(enemy.x+db[0]-player.x)+Math.abs(enemy.y+db[1]-player.y);
+    return distA-distB;
+   });
+   let chosen=Math.random()<.68?choices[0]:choices[Math.floor(Math.random()*choices.length)];
+   if(powered>0&&Math.random()<.7)chosen=choices[choices.length-1];
+   move(enemy,chosen);
+  }
+  function update(dt){
+   if(!alive)return;
+   powered=Math.max(0,powered-dt);
+   playerTimer+=dt;enemyTimer+=dt;
+   if(playerTimer>=.125){
+    playerTimer=0;
+    if(!move(player,player.next))move(player,player.dir);
+    collect();collide();
+   }
+   if(enemyTimer>=.24){
+    enemyTimer=0;
+    enemies.forEach(enemyMove);
+    collide();
+   }
+   flash+=dt;
+  }
+  function draw(){
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+   ctx.fillStyle="#080c18";ctx.fillRect(0,0,canvas.width,canvas.height);
+   // Background grid.
+   ctx.strokeStyle="#a98bff12";ctx.lineWidth=1;
+   for(let x=0;x<=W;x++){ctx.beginPath();ctx.moveTo(x*T,0);ctx.lineTo(x*T,H*T);ctx.stroke()}
+   for(let y=0;y<=H;y++){ctx.beginPath();ctx.moveTo(0,y*T);ctx.lineTo(W*T,y*T);ctx.stroke()}
+   // Maze walls.
+   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(grid[y][x]){
+    const px=x*T,py=y*T;
+    const g=ctx.createLinearGradient(px,py,px+T,py+T);
+    g.addColorStop(0,"#44326d");g.addColorStop(.55,"#211b3c");g.addColorStop(1,"#111a30");
+    ctx.fillStyle=g;ctx.fillRect(px+2,py+2,T-4,T-4);
+    ctx.strokeStyle="#a78aff77";ctx.lineWidth=1.5;ctx.strokeRect(px+3,py+3,T-6,T-6);
+    ctx.fillStyle="#ffffff0c";ctx.fillRect(px+5,py+5,T-10,3);
+   }
+   // Small collectibles.
+   dots.forEach(k=>{
+    const [x,y]=k.split(",").map(Number);
+    ctx.beginPath();ctx.fillStyle="#e8d9ff";ctx.shadowColor="#b98cff";ctx.shadowBlur=8;
+    ctx.arc(x*T+T/2,y*T+T/2,3.1,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+   });
+   // Glowing energy capsules.
+   power.forEach(k=>{
+    const [x,y]=k.split(",").map(Number),pulse=1+Math.sin(flash*5)*.12;
+    ctx.save();ctx.translate(x*T+T/2,y*T+T/2);ctx.scale(pulse,pulse);
+    ctx.shadowColor="#b67cff";ctx.shadowBlur=22;
+    ctx.fillStyle="#d9b6ff";ctx.beginPath();ctx.arc(0,0,9,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#873dff";ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+   });
+   // Enemies.
+   enemies.forEach((e,i)=>{
+    const x=e.x*T+T/2,y=e.y*T+T/2;
+    ctx.save();ctx.translate(x,y);
+    ctx.shadowColor=powered>0?"#72dfff":["#ff598f","#ff9c53","#8c77ff"][i];ctx.shadowBlur=14;
+    ctx.fillStyle=powered>0?"#53b8e7":["#e54f87","#e98b48","#9270ef"][i];
+    ctx.beginPath();ctx.arc(0,0,13,Math.PI,0);ctx.lineTo(13,13);ctx.lineTo(7,9);ctx.lineTo(0,13);ctx.lineTo(-7,9);ctx.lineTo(-13,13);ctx.closePath();ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(-5,-2,3.5,0,Math.PI*2);ctx.arc(5,-2,3.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#24203a";ctx.beginPath();ctx.arc(-5,-2,1.5,0,Math.PI*2);ctx.arc(5,-2,1.5,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+   });
+   // Original purple comet character.
+   const px=player.x*T+T/2,py=player.y*T+T/2;
+   ctx.save();ctx.translate(px,py);
+   ctx.shadowColor="#c49aff";ctx.shadowBlur=powered>0?28:17;
+   ctx.fillStyle="#a96cff";ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();
+   ctx.shadowBlur=0;
+   ctx.strokeStyle="#ead9ff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.stroke();
+   ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-4,-3,2.4,0,Math.PI*2);ctx.arc(4,-3,2.4,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#38204e";ctx.beginPath();ctx.arc(-4,-3,1,0,Math.PI*2);ctx.arc(4,-3,1,0,Math.PI*2);ctx.fill();
+   ctx.restore();
+   // Power-up timer indicator.
+   if(powered>0){
+    ctx.fillStyle="#c8a4ff";ctx.font="bold 13px sans-serif";
+    ctx.fillText("ENERGY MODE  "+powered.toFixed(1)+"s",12,20);
+   }
+  }
+  function setDirection(dir){if(dirs[dir])player.next=dir}
+  return{
+   update,draw,
+   keydown(e){
+    const map={ArrowUp:"up",w:"up",W:"up",ArrowDown:"down",s:"down",S:"down",ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right"};
+    if(map[e.key]){e.preventDefault();setDirection(map[e.key])}
+   },
+   direction:setDirection,
+   destroy(){alive=false}
+  };
+ }
+};
+
+/* =========================================================
+   LAUNCHER + GAME MODULE CONNECTIONS
+========================================================= */
+const $=id=>document.getElementById(id);
+let activeCategory="All";
+const categories=["All","Arcade","Action","Puzzle","Racing","Sports"];
+const defaults={glass:17,blur:26,accent:"#a879ff",textStyle:"glass",textColor:"#d8c2ff",hardware:90,circuit:75,animations:true,sound:false,thumbnail:"normal"};
+let settings={...defaults};
+function loadSettings(){
+ try{settings={...defaults,...JSON.parse(localStorage.getItem("maio-settings-v1")||"{}")}}catch(e){}
+ applySettings();syncControls();
+}
+function saveSettings(){localStorage.setItem("maio-settings-v1",JSON.stringify(settings))}
+function applySettings(){
+ const root=document.documentElement;
+ root.style.setProperty("--glass",settings.glass/100);
+ root.style.setProperty("--blur",settings.blur+"px");
+ root.style.setProperty("--hardware",settings.hardware/100);
+ root.style.setProperty("--circuit",settings.circuit/100);
+ root.style.setProperty("--accent",settings.accent);
+ root.style.setProperty("--text-accent",settings.textColor);
+ const frost=settings.glass/55;
+ root.style.setProperty("--shadow-alpha",(.12+frost*.36).toFixed(2));
+ root.style.setProperty("--shadow-size",(10+frost*25)+"px");
+ document.querySelectorAll(".glass-text").forEach(el=>{
+  el.style.color=settings.textStyle==="solid"?"#ffffff":settings.textColor;
+  el.style.textShadow=settings.textStyle==="solid"?"none":"0 0 13px "+settings.textColor+"88";
+ });
+ $("gameGrid").style.gridTemplateColumns=settings.thumbnail==="compact"?"repeat(auto-fill,minmax(125px,1fr))":settings.thumbnail==="large"?"repeat(auto-fill,minmax(185px,1fr)):"";
 }
 function syncControls(){
-  const map={
-    themeSetting:"theme",glassSetting:"glass",blurSetting:"blur",
-    accentSetting:"accent",textStyleSetting:"textStyle",
-    textColorSetting:"textColor",hardwareSetting:"hardware",
-    circuitSetting:"circuit",animationSetting:"animations",
-    soundSetting:"sound",thumbnailSetting:"thumbnail"
-  };
-  Object.entries(map).forEach(([id,key])=>{
-    const el=$(id);
-    if(el.type==="checkbox")el.checked=!!settings[key];
-    else el.value=settings[key];
-  });
-  updateValues();
+ const map={glassSetting:"glass",blurSetting:"blur",accentSetting:"accent",textStyleSetting:"textStyle",textColorSetting:"textColor",hardwareSetting:"hardware",circuitSetting:"circuit",animationSetting:"animations",soundSetting:"sound",thumbnailSetting:"thumbnail"};
+ Object.entries(map).forEach(([id,key])=>{$(id).type==="checkbox"?$(id).checked=!!settings[key]:$(id).value=settings[key]});
+ updateSettingValues();
 }
-function updateValues(){
-  $("glassValue").textContent=settings.glass+"%";
-  $("blurValue").textContent=settings.blur+"px";
-  $("hardwareValue").textContent=settings.hardware+"%";
-  $("circuitValue").textContent=settings.circuit+"%";
+function updateSettingValues(){
+ $("glassValue").textContent=settings.glass+"%";$("blurValue").textContent=settings.blur+"px";
+ $("hardwareValue").textContent=settings.hardware+"%";$("circuitValue").textContent=settings.circuit+"%";
 }
-function changeSetting(key,value){
-  settings[key]=value;
-  applySettings();
-  saveSettings();
-  updateValues();
-}
-
-const settingEvents={
-  themeSetting:["theme",v=>v],
-  glassSetting:["glass",Number],
-  blurSetting:["blur",Number],
-  accentSetting:["accent",v=>v],
-  textStyleSetting:["textStyle",v=>v],
-  textColorSetting:["textColor",v=>v],
-  hardwareSetting:["hardware",Number],
-  circuitSetting:["circuit",Number],
-  animationSetting:["animations",v=>v],
-  soundSetting:["sound",v=>v],
-  thumbnailSetting:["thumbnail",v=>v]
-};
-Object.entries(settingEvents).forEach(([id,[key,convert]])=>{
-  $(id).addEventListener("input",e=>changeSetting(key,convert(e.target.type==="checkbox"?e.target.checked:e.target.value)));
-  $(id).addEventListener("change",e=>changeSetting(key,convert(e.target.type==="checkbox"?e.target.checked:e.target.value)));
+const controls={glassSetting:["glass",Number],blurSetting:["blur",Number],accentSetting:["accent",String],textStyleSetting:["textStyle",String],textColorSetting:["textColor",String],hardwareSetting:["hardware",Number],circuitSetting:["circuit",Number],animationSetting:["animations",Boolean],soundSetting:["sound",Boolean],thumbnailSetting:["thumbnail",String]};
+Object.entries(controls).forEach(([id,[key,convert]])=>{
+ $(id).addEventListener("input",e=>{settings[key]=convert(e.target.type==="checkbox"?e.target.checked:e.target.value);applySettings();saveSettings();updateSettingValues()});
+ $(id).addEventListener("change",e=>{settings[key]=convert(e.target.type==="checkbox"?e.target.checked:e.target.value);applySettings();saveSettings();updateSettingValues()});
 });
+$("resetSettings").addEventListener("click",()=>{settings={...defaults};applySettings();syncControls();saveSettings()});
 
 function renderCategories(){
-  $("categories").innerHTML=categories.map(cat=>
-    `<button class="category ${cat===activeCategory?"active":""}" data-category="${cat}">${cat}</button>`
-  ).join("");
-  document.querySelectorAll(".category").forEach(button=>{
-    button.addEventListener("click",()=>{
-      activeCategory=button.dataset.category;
-      renderCategories();
-      renderGames();
-    });
-  });
+ $("categories").innerHTML=categories.map(c=>`<button class="category ${c===activeCategory?"active":""}" data-cat="${c}">${c}</button>`).join("");
+ document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.cat;renderCategories();renderGames()}));
+}
+function showInfo(index){
+ const g=games[index];$("infoEmoji").textContent=g[2];$("infoTitle").textContent=g[0];
+ $("infoText").textContent=g[0]==="Pak999"?"A neon maze-chase adventure. Collect energy orbs, avoid the maze guardians and clear every glowing dot.":"This game is in the MAIO collection and will be connected as its own game module.";
+ $("infoModal").classList.add("open");
+}
+function launchGame(index){
+ const g=games[index];
+ if(GameModules[g[0]])Engine.start(g[0]);else showInfo(index);
 }
 function renderGames(){
-  const query=$("searchInput").value.trim().toLowerCase();
-  const filtered=games.map((game,index)=>({game,index}))
-    .filter(({game})=>(activeCategory==="All"||game[1]===activeCategory)&&
-      game[0].toLowerCase().includes(query));
-  $("resultCount").textContent=filtered.length+" games";
-  $("sectionTitle").textContent=activeCategory==="All"?"All games":activeCategory+" games";
-
-  if(!filtered.length){
-    $("gameGrid").innerHTML='<div class="empty">No games found. Try another search.</div>';
-    return;
-  }
-  $("gameGrid").innerHTML=filtered.map(({game,index})=>`
-    <article class="game-card" data-index="${index}" tabindex="0" role="button" aria-label="Open ${game[0]}">
-      <div class="game-art" style="--game-a:${game[3].split(",")[0]};--game-b:${game[3].split(",")[1]}">
-        <span class="game-number">${String(index+1).padStart(2,"0")}</span>
-        <span class="game-emoji">${game[2]}</span>
-      </div>
-      <div class="game-info">
-        <div class="game-name">${game[0]}</div>
-        <div class="game-category">${game[1]}</div>
-      </div>
-    </article>
-  `).join("");
-
-  document.querySelectorAll(".game-card").forEach(card=>{
-    const open=()=>showGame(Number(card.dataset.index));
-    card.addEventListener("click",open);
-    card.addEventListener("keydown",e=>{
-      if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}
-    });
-  });
-}
-function showGame(index){
-  const game=games[index];
-  $("modalEmoji").textContent=game[2];
-  $("modalTitle").textContent=game[0];
-  $("modalDescription").textContent=game[1]+" game · MAIO collection";
-  $("gameModal").classList.add("open");
+ const query=$("searchInput").value.trim().toLowerCase();
+ const filtered=games.map((g,i)=>({g,i})).filter(({g})=>(activeCategory==="All"||g[1]===activeCategory)&&g[0].toLowerCase().includes(query));
+ $("resultCount").textContent=filtered.length+" games";
+ $("sectionTitle").textContent=activeCategory==="All"?"All games":activeCategory+" games";
+ if(!filtered.length){$("gameGrid").innerHTML='<div class="empty">No games found. Try another search.</div>';return}
+ $("gameGrid").innerHTML=filtered.map(({g,i})=>`<article class="game-card" data-index="${i}" tabindex="0"><div class="game-art" style="--game-a:${g[3].split(",")[0]};--game-b:${g[3].split(",")[1]}"><span class="game-number">${String(i+1).padStart(2,"0")}</span><span class="game-emoji">${g[2]}</span></div><div class="game-info"><div class="game-name">${g[0]}</div><div class="game-category">${g[1]}${GameModules[g[0]]?" · PLAYABLE":" · COMING SOON"}</div></div></article>`).join("");
+ document.querySelectorAll(".game-card").forEach(card=>{
+  const open=()=>launchGame(Number(card.dataset.index));
+  card.addEventListener("click",open);
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+ });
 }
 $("searchInput").addEventListener("input",renderGames);
-$("randomButton").addEventListener("click",()=>{
-  const available=games.map((g,i)=>i).filter(i=>
-    activeCategory==="All"||games[i][1]===activeCategory);
-  showGame(available[Math.floor(Math.random()*available.length)]);
-});
-$("modalClose").addEventListener("click",()=>$("gameModal").classList.remove("open"));
-$("gameModal").addEventListener("click",e=>{
-  if(e.target===$("gameModal"))$("gameModal").classList.remove("open");
-});
+$("randomButton").addEventListener("click",()=>{const options=games.map((g,i)=>i).filter(i=>activeCategory==="All"||games[i][1]===activeCategory);launchGame(options[Math.floor(Math.random()*options.length)])});
 
-function openSettings(){
-  $("settingsDrawer").classList.add("open");
-  $("settingsDrawer").setAttribute("aria-hidden","false");
-}
-function closeSettings(){
-  $("settingsDrawer").classList.remove("open");
-  $("settingsDrawer").setAttribute("aria-hidden","true");
-}
-$("settingsButton").addEventListener("click",()=>{
-  $("settingsDrawer").classList.contains("open")?closeSettings():openSettings();
+/* Player controls */
+$("pauseButton").addEventListener("click",()=>Engine.togglePause());
+$("exitButton").addEventListener("click",()=>Engine.stop());
+$("overlayButton").addEventListener("click",()=>{
+ if($("overlayButton").dataset.action==="restart")Engine.start(Engine.active);
+ else Engine.resume();
 });
-$("closeSettings").addEventListener("click",closeSettings);
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    closeSettings();
-    $("gameModal").classList.remove("open");
-  }
+ if(Engine.running&&Engine.instance){
+  if(e.key==="Escape"){Engine.togglePause();return}
+  if(!Engine.paused&&Engine.instance.keydown)Engine.instance.keydown(e);
+ }
 });
-$("resetSettings").addEventListener("click",()=>{
-  settings={...defaults};
-  applySettings();
-  syncControls();
-  saveSettings();
+document.querySelectorAll(".dpad button").forEach(button=>{
+ const press=e=>{e.preventDefault();if(Engine.running&&!Engine.paused&&Engine.instance)Engine.instance.direction(button.dataset.dir)};
+ button.addEventListener("pointerdown",press);
 });
+$("infoClose").addEventListener("click",()=>$("infoModal").classList.remove("open"));
+$("infoModal").addEventListener("click",e=>{if(e.target===$("infoModal"))$("infoModal").classList.remove("open")});
+
+/* Settings drawer */
+function closeSettings(){$("settingsDrawer").classList.remove("open")}
+$("settingsButton").addEventListener("click",()=>$("settingsDrawer").classList.toggle("open"));
+$("closeSettings").addEventListener("click",closeSettings);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 
 loadSettings();
-renderCategories();
-renderGames();
-
-console.log("MAIO loaded:",games.length,"games");
+$("coinCount").textContent=Engine.save.coins||0;
+renderCategories();renderGames();
+console.log("MAIO Engine ready —",games.length,"games registered —",Object.keys(GameModules).length,"playable module");
 </script>
 </body>
 </html>
