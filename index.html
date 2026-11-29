@@ -8,89 +8,149 @@
 <title>MAIO — Multiple All In One</title>
 <style>
 :root{
-  --bg:#101019;
+  color-scheme:dark;
+  --bg:#0b0d14;
+  --text:#f8f7ff;
+  --muted:#aaa8bb;
   --glass:rgba(255,255,255,.075);
-  --line:rgba(255,255,255,.13);
-  --muted:#a5a5b5;
-  --accent:#b6a2ff;
+  --glass-line:rgba(255,255,255,.19);
+  --glass-blur:28px;
+  --glass-opacity:.075;
+  --hardware-opacity:.88;
+  --circuit-glow:.7;
+  --accent:#b9a5ff;
+  --thumb-height:118px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:#f7f6ff;
+  margin:0;min-height:100vh;overflow-x:hidden;
+  background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;overflow-x:hidden;
+  transition:background .35s,color .35s;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px
+}
+
+/* REALISTIC DEVICE INTERIOR ILLUSION */
 .hardware{
-  position:fixed;inset:0;z-index:-3;overflow:hidden;
+  position:fixed;inset:0;z-index:-4;overflow:hidden;
+  opacity:var(--hardware-opacity);
   background:
-    radial-gradient(ellipse at 20% 15%,#29213e 0,transparent 38%),
-    radial-gradient(ellipse at 85% 75%,#182b38 0,transparent 42%),
-    linear-gradient(145deg,#11121b,#090b11 65%,#171322);
+    radial-gradient(ellipse at 20% 15%,#29243b 0,transparent 42%),
+    radial-gradient(ellipse at 83% 75%,#182d38 0,transparent 43%),
+    linear-gradient(145deg,#151720,#080b10 65%,#171323);
+  transition:opacity .3s;
 }
 .board{
   position:absolute;inset:-10%;
-  opacity:.8;
+  transform:perspective(1000px) rotateX(13deg) scale(1.1);
   background-image:
-    linear-gradient(90deg,transparent 49.7%,rgba(85,155,173,.15) 50%,transparent 50.3%),
-    linear-gradient(0deg,transparent 49.7%,rgba(85,155,173,.12) 50%,transparent 50.3%);
-  background-size:65px 65px;
-  transform:perspective(900px) rotateX(12deg) scale(1.1);
+    linear-gradient(90deg,transparent 49.7%,#6c9da51c 50%,transparent 50.3%),
+    linear-gradient(0deg,transparent 49.7%,#6c9da51c 50%,transparent 50.3%);
+  background-size:64px 64px;
 }
 .trace{
-  position:absolute;height:2px;
-  background:linear-gradient(90deg,transparent,#4b91a1,#a88aff,transparent);
-  opacity:.55;border-radius:10px;
-  box-shadow:0 0 9px #68a8bd;
+  position:absolute;height:2px;border-radius:5px;
+  opacity:var(--circuit-glow);
+  background:linear-gradient(90deg,transparent,#3c8492,#9d88d5,#76c3c9,transparent);
+  box-shadow:0 0 8px #62c2d088,0 0 20px #5c8eb655;
 }
-.t1{width:35%;top:20%;left:4%;transform:rotate(22deg)}
-.t2{width:28%;top:48%;right:3%;transform:rotate(-18deg)}
-.t3{width:38%;bottom:18%;left:28%;transform:rotate(-9deg)}
-.t4{width:22%;top:70%;left:5%;transform:rotate(42deg)}
+.t1{width:40%;top:20%;left:2%;transform:rotate(22deg)}
+.t2{width:33%;top:48%;right:0;transform:rotate(-18deg)}
+.t3{width:42%;bottom:18%;left:23%;transform:rotate(-9deg)}
+.t4{width:25%;top:70%;left:3%;transform:rotate(42deg)}
+.t5{width:24%;top:34%;right:25%;transform:rotate(68deg)}
+.t6{width:26%;bottom:36%;left:5%;transform:rotate(-31deg)}
 .hardware-part{
-  position:absolute;border:1px solid rgba(160,205,215,.3);
-  background:linear-gradient(145deg,rgba(130,150,165,.25),rgba(15,22,31,.8));
-  box-shadow:inset 0 1px 2px #ffffff22,0 10px 35px #0009;
+  position:absolute;border:1px solid #a9bdc64c;
+  background:linear-gradient(145deg,#77899555,#28343d99 48%,#111820dd);
+  box-shadow:inset 0 1px 2px #ffffff40,inset 0 -5px 12px #0008,0 12px 32px #000b;
 }
-.chip{
-  width:130px;height:130px;left:12%;top:32%;
-  border-radius:15px;display:grid;place-items:center;
+.processor{
+  width:145px;height:145px;left:12%;top:31%;
+  border-radius:14px;display:grid;place-items:center;
+  transform:rotate(-7deg);
+  background:linear-gradient(145deg,#c1cbd0,#626f7b 28%,#252e37 70%,#9ca9b0);
+  box-shadow:inset 0 2px 5px #fff9,0 0 0 5px #58687366,0 18px 35px #000b;
 }
-.chip:before{
-  content:"";position:absolute;inset:13px;border:2px solid #8e9ba5;
-  border-radius:8px;box-shadow:inset 0 0 22px #8b9baa44;
+.processor:before{
+  content:"";position:absolute;inset:12px;border-radius:8px;
+  background:linear-gradient(145deg,#303943,#89949b 45%,#343e47);
+  border:2px solid #c4cdd055;
+  box-shadow:inset 0 0 20px #000a,0 1px 3px #fff8;
 }
-.chip:after{
-  content:"";position:absolute;inset:-9px;
-  background:repeating-linear-gradient(90deg,transparent 0 12px,#a8b8c2 12px 15px,transparent 15px 22px);
-  z-index:-1;opacity:.55;
+.processor:after{
+  content:"";position:absolute;inset:-8px;
+  border:3px solid #aab8c355;border-radius:16px;
+  background:repeating-linear-gradient(90deg,transparent 0 12px,#c4cdd055 12px 15px,transparent 15px 22px);
+  z-index:-1;
 }
-.chip span{font-size:20px;font-weight:800;letter-spacing:3px;color:#c8d1da}
+.processor span{
+  z-index:1;font-size:15px;letter-spacing:3px;font-weight:900;
+  color:#e0e6e9;text-shadow:0 2px 4px #000;
+}
+.memory{
+  width:175px;height:52px;left:35%;top:18%;
+  border-radius:7px;transform:rotate(5deg);
+  background:linear-gradient(180deg,#65747d,#1c2930 25%,#121a21 75%,#7e8c92);
+}
+.memory:before{
+  content:"";position:absolute;inset:8px;
+  border:1px solid #c1d0d055;border-radius:3px;
+  background:linear-gradient(90deg,#182027,#48545c,#182027);
+}
+.memory:after{
+  content:"";position:absolute;bottom:-5px;left:8px;right:8px;height:5px;
+  background:repeating-linear-gradient(90deg,#b7a878 0 5px,transparent 5px 9px);
+}
 .shield{
-  width:170px;height:95px;right:12%;top:24%;
+  width:185px;height:110px;right:11%;top:23%;
   border-radius:12px;transform:rotate(9deg);
+  background:linear-gradient(145deg,#a4afb755,#36434cbb 40%,#151e26);
+}
+.shield:before{
+  content:"";position:absolute;inset:10px;border:1px solid #d0d8dc55;
+  border-radius:7px;box-shadow:inset 0 0 18px #d6e1e522;
 }
 .shield:after{
-  content:"";position:absolute;inset:12px;border:1px solid #a8b8c344;
-  border-radius:6px;
+  content:"";position:absolute;left:25%;right:25%;top:48%;height:2px;
+  background:#c0ccd355;box-shadow:0 0 8px #d4e6ee66;
 }
 .capacitor{
-  width:36px;height:65px;right:26%;bottom:22%;
+  width:35px;height:64px;right:26%;bottom:21%;
   border-radius:7px;transform:rotate(-13deg);
 }
 .capacitor:after{
   content:"";position:absolute;top:8px;left:7px;right:7px;height:8px;
-  background:#b7a5d5;border-radius:3px;opacity:.5;
+  background:#b7a5d5;border-radius:3px;opacity:.65;
+  box-shadow:0 0 8px #bba8ff66;
+}
+.connector{
+  width:100px;height:32px;left:28%;bottom:17%;
+  border-radius:5px;transform:rotate(-8deg);
+}
+.connector:after{
+  content:"";position:absolute;inset:5px;
+  background:repeating-linear-gradient(90deg,#c3a76a 0 5px,#303942 5px 11px);
+  border-radius:2px;
+}
+.coil{
+  width:66px;height:66px;right:17%;bottom:38%;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#7e8a91 0 2px,#27313a 3px 6px);
+  box-shadow:inset 0 0 12px #000,0 8px 20px #0009;
 }
 .screw{
   position:absolute;width:13px;height:13px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#c5d0d5,#515d68 60%,#20252c);
+  background:radial-gradient(circle at 35% 30%,#e0e4e4,#78838a 50%,#252b31 80%);
   box-shadow:0 2px 5px #000;
 }
-.s1{left:8%;top:16%}.s2{right:8%;top:55%}.s3{left:42%;bottom:12%}
-.s4{right:30%;top:12%}
+.s1{left:8%;top:16%}.s2{right:8%;top:55%}
+.s3{left:42%;bottom:12%}.s4{right:30%;top:12%}
 .light{
   position:absolute;width:5px;height:5px;border-radius:50%;
   background:#a6eaff;box-shadow:0 0 12px 4px #70d9ff88;
@@ -98,152 +158,265 @@ button{color:inherit;cursor:pointer}
 }
 .l1{top:30%;left:38%}.l2{top:65%;right:20%;animation-delay:1s}
 .l3{bottom:25%;left:18%;animation-delay:2s}
-@keyframes pulse{to{opacity:.2;box-shadow:0 0 4px 1px #70d9ff44}}
+@keyframes pulse{to{opacity:.18;box-shadow:0 0 4px 1px #70d9ff44}}
+/* LIQUID GLASS */
 .glass{
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 12px 40px #0005;
-  backdrop-filter:blur(24px) saturate(150%);
-  -webkit-backdrop-filter:blur(24px) saturate(150%);
+  background:rgba(255,255,255,var(--glass-opacity));
+  border:1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 1px #ffffff25,
+    inset 0 -1px 1px #ffffff0c,
+    0 14px 45px #0005;
+  backdrop-filter:blur(var(--glass-blur)) saturate(165%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%);
 }
+.glass:after{pointer-events:none}
 .topbar{
   position:sticky;top:0;z-index:10;
-  padding:15px max(22px,env(safe-area-inset-left));
+  padding:13px max(22px,env(safe-area-inset-left));
   display:flex;align-items:center;justify-content:space-between;
-  background:rgba(12,12,21,.62);border-bottom:1px solid #ffffff14;
-  backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+  background:rgba(12,12,21,.56);
+  border-bottom:1px solid #ffffff17;
+  backdrop-filter:blur(30px) saturate(160%);
+  -webkit-backdrop-filter:blur(30px) saturate(160%);
 }
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
-  width:42px;height:42px;border-radius:14px;
-  display:grid;place-items:center;font-weight:900;font-size:17px;
-  color:white;background:linear-gradient(145deg,#a58aff,#5141a1);
-  box-shadow:0 5px 25px #8060ff55,inset 0 1px #ffffff88;
+  width:43px;height:43px;border-radius:15px;display:grid;place-items:center;
+  font-weight:950;font-size:18px;color:white;
+  background:linear-gradient(145deg,#c7b6ff,#6552bd 65%,#34285f);
+  border:1px solid #ffffff55;
+  box-shadow:inset 0 1px #ffffffaa,0 5px 24px #8060ff55;
 }
-.brand-name{font-size:20px;font-weight:850;letter-spacing:2px}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:2px}
 .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-top:2px}
-.profile{
-  display:flex;align-items:center;gap:9px;padding:8px 13px;
-  border-radius:30px;font-size:12px;color:#dedbea;
+.header-actions{display:flex;align-items:center;gap:9px}
+.profile,.settings-button{
+  display:flex;align-items:center;gap:9px;padding:10px 14px;
+  border-radius:30px;font-size:12px;color:#e4e0f0;
 }
 .profile-dot{width:8px;height:8px;border-radius:50%;background:#9c8aff;box-shadow:0 0 10px #9c8aff}
+.settings-button{
+  width:43px;height:43px;padding:0;justify-content:center;
+  border:1px solid var(--glass-line);background:var(--glass);
+  transition:transform .25s,background .25s,box-shadow .25s;
+}
+.settings-button:hover{transform:rotate(25deg);background:#ffffff19;box-shadow:0 0 20px #a38aff33}
+.settings-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:1450px;margin:auto;padding:34px 25px 80px}
 .hero{
-  padding:35px 32px;border-radius:28px;position:relative;overflow:hidden;
+  padding:36px 34px;border-radius:30px;position:relative;overflow:hidden;
   animation:appear .7s ease both;
 }
+.hero:before{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  right:-100px;top:-170px;background:#9271ff25;filter:blur(16px);
+}
 .hero:after{
-  content:"";position:absolute;width:310px;height:310px;border-radius:50%;
-  right:-80px;top:-150px;background:#9271ff22;filter:blur(12px);
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(125deg,#ffffff13,transparent 28%,transparent 70%,#ffffff08);
 }
-.eyebrow{color:#c3b5ff;font-size:11px;font-weight:750;letter-spacing:3px}
-.hero h1{font-size:clamp(34px,6vw,64px);letter-spacing:-2px;margin:12px 0 8px}
-.hero p{color:#c0bdce;margin:0;max-width:520px;line-height:1.6;font-size:14px}
-.hero-bottom{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
-.stat{
-  border-radius:13px;padding:10px 14px;background:#ffffff0b;
-  border:1px solid #ffffff12;font-size:12px;color:#d7d3e5;
-}
+.eyebrow{position:relative;z-index:1;color:#c8baff;font-size:11px;font-weight:800;letter-spacing:3px}
+.hero h1{position:relative;z-index:1;font-size:clamp(36px,6vw,65px);letter-spacing:-2.5px;margin:13px 0 8px}
+.hero p{position:relative;z-index:1;color:#c0bdce;margin:0;max-width:550px;line-height:1.65;font-size:14px}
+.hero-bottom{position:relative;z-index:1;display:flex;gap:10px;margin-top:25px;flex-wrap:wrap}
+.stat{border-radius:14px;padding:10px 15px;background:#ffffff0b;border:1px solid #ffffff16;font-size:12px;color:#d7d3e5}
 .stat strong{color:white;font-size:16px;margin-right:5px}
-.search-row{display:flex;gap:12px;margin:27px 0 18px;flex-wrap:wrap}
+.search-row{display:flex;gap:12px;margin:27px 0 18px}
 .search{
-  flex:1;min-width:190px;padding:14px 17px;border-radius:15px;
-  color:white;outline:none;font-size:14px;
+  width:100%;padding:14px 17px;border-radius:16px;color:white;
+  outline:none;font-size:14px;
 }
 .search::placeholder{color:#9290a1}
 .categories{display:flex;gap:8px;overflow-x:auto;padding:3px 0 13px;scrollbar-width:none}
 .categories::-webkit-scrollbar{display:none}
 .category{
-  flex-shrink:0;border:1px solid #ffffff18;background:#ffffff08;
-  padding:9px 15px;border-radius:30px;font-size:12px;color:#c4c1d0;
+  flex-shrink:0;border:1px solid #ffffff18;background:#ffffff09;
+  padding:10px 16px;border-radius:30px;font-size:12px;color:#c4c1d0;
   transition:.2s;
 }
 .category.active,.category:hover{
   color:white;background:#a28aff30;border-color:#b9a6ff77;
   box-shadow:0 0 18px #8f73ff18;
 }
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 0 15px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:23px 0 15px}
 .section-head h2{font-size:20px;margin:0}
 .section-head span{font-size:12px;color:var(--muted)}
-.grid{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px;
-}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
 .game{
-  min-width:0;border-radius:19px;padding:9px;position:relative;
-  background:rgba(255,255,255,.055);border:1px solid #ffffff13;
-  transition:transform .25s,border-color .25s,background .25s;
+  min-width:0;border-radius:20px;padding:9px;position:relative;
+  background:rgba(255,255,255,.055);
+  border:1px solid #ffffff17;
+  box-shadow:0 12px 28px #0003,inset 0 1px #ffffff13;
+  transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;
   cursor:pointer;overflow:hidden;
 }
 .game:hover{
   transform:translateY(-5px);
-  border-color:#c1b2ff66;background:rgba(255,255,255,.095);
+  border-color:#c1b2ff77;background:rgba(255,255,255,.105);
+  box-shadow:0 20px 35px #0007,0 0 24px #9d83ff1c,inset 0 1px #ffffff2c;
 }
 .game:focus-visible{outline:2px solid #b7a3ff;outline-offset:3px}
 .thumb{
-  height:115px;border-radius:13px;position:relative;overflow:hidden;
-  display:grid;place-items:center;
-  background:var(--art);
-  box-shadow:inset 0 1px #ffffff40,0 5px 12px #0004;
+  height:var(--thumb-height);border-radius:14px;position:relative;overflow:hidden;
+  display:grid;place-items:center;background:var(--art);
+  box-shadow:inset 0 1px #ffffff50,0 5px 12px #0005;
+  transition:height .25s;
 }
 .thumb:before{
   content:"";position:absolute;width:115px;height:115px;border-radius:50%;
-  border:1px solid #ffffff25;right:-25px;top:-35px;
-  box-shadow:0 0 0 13px #ffffff0a,0 0 0 28px #ffffff08;
+  border:1px solid #ffffff35;right:-25px;top:-35px;
+  box-shadow:0 0 0 13px #ffffff0c,0 0 0 28px #ffffff09;
 }
 .thumb:after{
   content:"";position:absolute;width:70%;height:1px;bottom:18px;
-  background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+  background:linear-gradient(90deg,transparent,#ffffff77,transparent);
 }
 .art-icon{
   position:relative;z-index:1;font-size:46px;
-  filter:drop-shadow(0 7px 5px #0006);
-  transform:translateY(-3px);
+  filter:drop-shadow(0 8px 6px #0008);
+  transform:translateY(-3px);transition:transform .25s;
 }
-.game-name{font-size:13px;font-weight:750;margin:11px 3px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game:hover .art-icon{transform:translateY(-6px) scale(1.07)}
+.game-name{font-size:13px;font-weight:780;margin:11px 3px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .game-category{font-size:10px;color:#aaa6b9;margin:0 3px 4px}
-.game-number{
-  position:absolute;top:15px;left:15px;z-index:2;
-  padding:4px 7px;border-radius:7px;background:#0007;
-  font-size:9px;color:#fff;backdrop-filter:blur(8px);
-}
+.game-number{position:absolute;top:15px;left:15px;z-index:2;padding:4px 7px;border-radius:7px;background:#0008;font-size:9px;color:#fff;backdrop-filter:blur(8px)}
 .empty{grid-column:1/-1;text-align:center;padding:55px 10px;color:#aaa}
 .footer{text-align:center;color:#858292;font-size:11px;margin-top:45px;line-height:1.8}
+
+/* SETTINGS PANEL */
+.overlay{
+  position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  padding:18px;background:#05050ab8;backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.overlay.show{display:flex;animation:fade .22s ease}
+.settings-panel{
+  width:min(540px,100%);max-height:min(790px,90dvh);overflow:auto;
+  padding:24px;border-radius:28px;position:relative;
+  background:linear-gradient(145deg,rgba(44,43,62,.82),rgba(17,19,29,.88));
+  border:1px solid #ffffff30;
+  box-shadow:inset 0 1px 2px #ffffff35,0 30px 100px #000b;
+  backdrop-filter:blur(45px) saturate(180%);
+  -webkit-backdrop-filter:blur(45px) saturate(180%);
+  animation:pop .28s ease;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.panel-title{display:flex;align-items:center;gap:12px}
+.panel-title h2{font-size:22px;margin:0}
+.panel-title p{font-size:11px;color:#aaa7ba;margin:4px 0 0}
+.panel-icon{
+  width:43px;height:43px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#c1afff55,#6551a455);
+  border:1px solid #ffffff33;
+}
+.panel-icon svg{width:21px;height:21px;stroke:#eee8ff;fill:none;stroke-width:1.7}
+.close{
+  width:34px;height:34px;border-radius:50%;border:1px solid #ffffff20;
+  background:#ffffff10;font-size:20px;color:#eee;
+}
+.settings-group{
+  padding:16px;margin:12px 0;border-radius:19px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.105);
+}
+.group-title{font-size:11px;color:#c4b6ff;font-weight:800;letter-spacing:1.5px;margin-bottom:13px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:9px 0}
+.setting-row+.setting-row{border-top:1px solid #ffffff10}
+.setting-info{min-width:0}
+.setting-name{font-size:13px;font-weight:650}
+.setting-desc{font-size:10px;color:#a6a2b5;margin-top:4px;line-height:1.4}
+.setting-control{flex-shrink:0;display:flex;align-items:center;gap:8px}
+select{
+  color:#eee;background:#252337;border:1px solid #ffffff25;
+  padding:9px 11px;border-radius:11px;font-size:11px;max-width:145px;
+}
+input[type=range]{width:120px;accent-color:#b7a3ff;cursor:pointer}
+.range-value{font-size:10px;color:#c6b8ff;min-width:32px;text-align:right}
+.switch{
+  width:42px;height:24px;border:1px solid #ffffff25;border-radius:30px;
+  background:#555263;position:relative;transition:.2s;padding:0;
+}
+.switch:after{
+  content:"";position:absolute;width:17px;height:17px;left:3px;top:2px;
+  border-radius:50%;background:#eee;transition:.2s;box-shadow:0 1px 3px #0006;
+}
+.switch.on{background:#8872df;border-color:#c0b0ff88}
+.switch.on:after{left:20px;background:white}
+.reset-button{
+  width:100%;padding:12px;border-radius:13px;
+  border:1px solid #ffffff24;background:#ffffff0d;
+  color:#d5caff;font-size:12px;margin-top:7px;
+}
+.about-line{text-align:center;color:#9692a6;font-size:10px;margin-top:15px}
+
+/* GAME INFORMATION WINDOW */
 .modal-wrap{
   position:fixed;inset:0;z-index:30;display:none;place-items:center;
-  padding:20px;background:#05050acc;backdrop-filter:blur(12px);
+  padding:20px;background:#05050acc;backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
 }
-.modal-wrap.show{display:grid;animation:fade .25s ease}
+.modal-wrap.show{display:grid;animation:fade .22s ease}
 .modal{
-  width:min(430px,100%);padding:25px;border-radius:25px;
-  text-align:center;animation:pop .3s ease;
+  width:min(430px,100%);padding:25px;border-radius:26px;text-align:center;
+  position:relative;background:linear-gradient(145deg,#333047e8,#141620f2);
+  border:1px solid #ffffff30;box-shadow:inset 0 1px 2px #ffffff30,0 25px 80px #000b;
+  backdrop-filter:blur(35px);-webkit-backdrop-filter:blur(35px);
+  animation:pop .28s ease;
 }
-.modal-art{
-  height:150px;border-radius:18px;display:grid;place-items:center;
-  font-size:65px;margin-bottom:20px;background:var(--art);
-}
+.modal-art{height:150px;border-radius:18px;display:grid;place-items:center;font-size:65px;margin-bottom:20px;background:var(--art);box-shadow:inset 0 1px #ffffff44,0 8px 20px #0005}
 .modal h2{margin:0 0 8px}
 .modal p{color:#b9b5c7;font-size:13px;line-height:1.6}
-.modal button{
-  border:1px solid #ffffff25;background:#ffffff12;padding:11px 20px;
+.modal button.action{
+  border:1px solid #ffffff30;background:#ffffff12;padding:11px 20px;
   border-radius:12px;margin-top:12px;
 }
-.close{position:absolute;right:18px;top:14px;background:none!important;border:0!important;font-size:23px}
+.modal .close{position:absolute;right:16px;top:14px}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+body.light{
+  color:#201e2b;
+  --bg:#e9e8f0;--muted:#656276;--glass:rgba(255,255,255,.34);
+  --glass-line:rgba(255,255,255,.65);
+}
+body.light .topbar{background:#e9e8f0aa;border-color:#ffffffaa}
+body.light .brand-sub,body.light .hero p,body.light .section-head span{color:#666276}
+body.light .stat{color:#444052;background:#ffffff65;border-color:#ffffffaa}
+body.light .stat strong,body.light .hero h1{color:#201e2b}
+body.light .game{background:#ffffff66;border-color:#ffffffaa}
+body.light .game-category{color:#686477}
+body.light .category{color:#494458;background:#ffffff70}
+body.light .category.active{color:#33234e;background:#d9ceff}
+body.light .profile{color:#363044}
+body.light .settings-panel{background:linear-gradient(145deg,#f6f3ffff,#dcd9e9f5);color:#252233}
+body.light .settings-group{background:#ffffff80;border-color:#ffffff}
+body.light .setting-desc,.light .panel-title p{color:#656174}
+body.light .group-title{color:#6850a5}
+body.light .modal{background:linear-gradient(145deg,#f6f3ffff,#dcd9e9f5);color:#252233}
+body.light .modal p{color:#625d70}
+body.light .reset-button{color:#51417b}
+@keyframes pulse{to{opacity:.18;box-shadow:0 0 4px 1px #70d9ff44}}
 @keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){
   main{padding:22px 14px 60px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .thumb{height:95px}.art-icon{font-size:38px}
   .hero{padding:27px 22px}
 }
 @media(max-width:470px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .topbar{padding:12px}
-  .brand-name{font-size:17px}
-  .brand-sub{font-size:9px}
-  .profile{padding:7px 9px}
+  .topbar{padding:11px 12px}
+  .brand-name{font-size:17px}.brand-sub{font-size:9px}
+  .profile{display:none}
+  .settings-button{width:40px;height:40px}
+  .hero h1{letter-spacing:-1.5px}
+  .settings-panel{padding:17px}
+  .setting-row{gap:8px}
+  input[type=range]{width:90px}
   .thumb{height:110px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -256,9 +429,13 @@ main{max-width:1450px;margin:auto;padding:34px 25px 80px}
   <div class="board"></div>
   <div class="trace t1"></div><div class="trace t2"></div>
   <div class="trace t3"></div><div class="trace t4"></div>
-  <div class="hardware-part chip"><span>MAIO</span></div>
+  <div class="trace t5"></div><div class="trace t6"></div>
+  <div class="hardware-part processor"><span>MAIO</span></div>
+  <div class="hardware-part memory"></div>
   <div class="hardware-part shield"></div>
   <div class="hardware-part capacitor"></div>
+  <div class="hardware-part connector"></div>
+  <div class="hardware-part coil"></div>
   <div class="screw s1"></div><div class="screw s2"></div>
   <div class="screw s3"></div><div class="screw s4"></div>
   <div class="light l1"></div><div class="light l2"></div><div class="light l3"></div>
@@ -272,7 +449,12 @@ main{max-width:1450px;margin:auto;padding:34px 25px 80px}
       <div class="brand-sub">MULTIPLE ALL IN ONE</div>
     </div>
   </div>
-  <div class="profile glass"><span class="profile-dot"></span> PLAYER 1</div>
+  <div class="header-actions">
+    <div class="profile glass"><span class="profile-dot"></span> PLAYER 1</div>
+    <button class="settings-button glass" id="openSettings" aria-label="Open settings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -305,25 +487,92 @@ main{max-width:1450px;margin:auto;padding:34px 25px 80px}
     <span id="count">50 of 50 games</span>
   </div>
   <section class="grid" id="grid" aria-label="Game library"></section>
-
-  <div class="footer">
-    MAIO · MULTIPLE ALL IN ONE<br>
-    50 GAMES. ONE ARCADE. YOUR WORLD.
-  </div>
+  <div class="footer">MAIO · MULTIPLE ALL IN ONE<br>50 GAMES. ONE ARCADE. YOUR WORLD.</div>
 </main>
 
-<div class="modal-wrap" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal glass">
-    <button class="close" id="close" aria-label="Close">×</button>
+<!-- SETTINGS -->
+<div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <section class="settings-panel">
+    <div class="panel-head">
+      <div class="panel-title">
+        <div class="panel-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 1.2-2.9 1.7 1.7 0 0 0-1.2-2.9 1.7 1.7 0 0 0-1.2-2.9 1.7 1.7 0 0 0-2.9-1.2 1.7 1.7 0 0 0-2.9-1.2 1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 0-2.9 1.2 1.7 1.7 0 0 0-1.2 2.9 1.7 1.7 0 0 0-1.2 2.9A1.7 1.7 0 0 0 5.4 15a1.7 1.7 0 0 0 1.2 2.9 1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 0 2.9-1.2 1.7 1.7 0 0 0 2.9-1.2 1.7 1.7 0 0 0 1.2-2.9Z"/></svg>
+        </div>
+        <div><h2 id="settingsTitle">Settings</h2><p>Make MAIO feel like yours</p></div>
+      </div>
+      <button class="close" id="closeSettings" aria-label="Close settings">×</button>
+    </div>
+
+    <div class="settings-group">
+      <div class="group-title">APPEARANCE</div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Theme</div><div class="setting-desc">Choose the overall interface appearance</div></div>
+        <div class="setting-control">
+          <select id="themeSetting">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="auto">System</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Glass intensity</div><div class="setting-desc">Adjust the transparency of glass panels</div></div>
+        <div class="setting-control"><input id="glassSetting" type="range" min="3" max="18" value="8"><span class="range-value" id="glassValue">8%</span></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="group-title">DEVICE INTERIOR</div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Hardware visibility</div><div class="setting-desc">Control how visible the components behind the glass are</div></div>
+        <div class="setting-control"><input id="hardwareSetting" type="range" min="0" max="100" value="88"><span class="range-value" id="hardwareValue">88%</span></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Circuit lighting</div><div class="setting-desc">Adjust the glow along the circuit paths</div></div>
+        <div class="setting-control"><input id="circuitSetting" type="range" min="0" max="100" value="70"><span class="range-value" id="circuitValue">70%</span></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="group-title">EXPERIENCE</div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Animations</div><div class="setting-desc">Interface movement and transitions</div></div>
+        <div class="setting-control"><button class="switch on" id="animationSetting" role="switch" aria-checked="true" aria-label="Animations"></button></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Interface sounds</div><div class="setting-desc">Small sounds when using the interface</div></div>
+        <div class="setting-control"><button class="switch" id="soundSetting" role="switch" aria-checked="false" aria-label="Interface sounds"></button></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="setting-name">Game thumbnail size</div><div class="setting-desc">Change the height of the game artwork</div></div>
+        <div class="setting-control">
+          <select id="thumbnailSetting">
+            <option value="compact">Compact</option>
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="reset-button" id="resetSettings">Reset settings to default</button>
+    <div class="about-line">MAIO · VERSION 1.1 · 50 GAMES</div>
+  </section>
+</div>
+
+<!-- GAME INFO -->
+<div class="modal-wrap" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="closeGame" aria-label="Close">×</button>
     <div class="modal-art" id="modalArt"></div>
     <h2 id="modalTitle"></h2>
     <p id="modalText"></p>
-    <button id="modalClose">Back to library</button>
+    <button class="action" id="modalBack">Back to library</button>
   </div>
 </div>
 
 <script>
-const games = [
+const games=[
 ["Pak999","Arcade","💜","#39234f,#171729"],
 ["Neon Drift","Racing","🏎️","#253c66,#101b38"],
 ["Stack Attack","Puzzle","🧱","#70502e,#33251e"],
@@ -355,7 +604,7 @@ const games = [
 ["Star Catcher","Arcade","⭐","#5d5484,#282343"],
 ["Drift Circuit","Racing","🏎️","#3e6870,#1b343c"],
 ["Dungeon Dash","Action","⚔️","#684b43,#30201e"],
-["Crystal Quest","Adventure","💎","#3c6878,#193746"],
+["Crystal Quest","Action","💎","#3c6878,#193746"],
 ["Robo Rumble","Action","🤖","#52616c,#222c36"],
 ["Target Tap","Arcade","🎯","#794b40,#3b211e"],
 ["Bounce Lab","Arcade","🏀","#4b6e83,#20394c"],
@@ -364,7 +613,7 @@ const games = [
 ["Sky Hopper","Arcade","☁️","#557b9b,#263c58"],
 ["Treasure Drop","Arcade","💰","#79622e,#3d2d16"],
 ["Circuit Connect","Puzzle","🔌","#426b69,#1c3938"],
-["Ghostlight","Adventure","👻","#5d4c78,#29203f"],
+["Ghostlight","Action","👻","#5d4c78,#29203f"],
 ["Pixel Soccer","Sports","⚽","#47744c,#203c25"],
 ["Pocket Basketball","Sports","🏀","#855334,#422719"],
 ["Battle Bricks","Puzzle","🧩","#62517c,#2d2345"],
@@ -376,17 +625,66 @@ const games = [
 ["Infinity Climb","Arcade","♾️","#51427d,#241d42"]
 ];
 
-const grid=document.getElementById("grid");
-const search=document.getElementById("search");
-const count=document.getElementById("count");
-const modal=document.getElementById("modal");
+const defaults={
+  theme:"dark",glass:8,hardware:88,circuit:70,
+  animations:true,sound:false,thumbnail:"normal"
+};
+let settings={...defaults};
+try{
+  const saved=JSON.parse(localStorage.getItem("maio-settings-v1")||"null");
+  if(saved&&typeof saved==="object")settings={...defaults,...saved};
+}catch(e){}
+
+const $=id=>document.getElementById(id);
+const grid=$("grid"),search=$("search"),count=$("count");
 let activeCategory="All";
+
+function saveSettings(){
+  try{localStorage.setItem("maio-settings-v1",JSON.stringify(settings))}catch(e){}
+}
+function systemIsLight(){
+  return window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches;
+}
+function applySettings(){
+  const light=settings.theme==="light"||(settings.theme==="auto"&&systemIsLight());
+  document.body.classList.toggle("light",light);
+  document.body.classList.toggle("no-motion",!settings.animations);
+  document.documentElement.style.setProperty("--glass-opacity",settings.glass/100);
+  document.documentElement.style.setProperty("--glass-blur",(12+settings.glass*2)+"px");
+  document.documentElement.style.setProperty("--hardware-opacity",settings.hardware/100);
+  document.documentElement.style.setProperty("--circuit-glow",settings.circuit/100);
+  const heights={compact:"88px",normal:"118px",large:"150px"};
+  document.documentElement.style.setProperty("--thumb-height",heights[settings.thumbnail]||"118px");
+  $("themeSetting").value=settings.theme;
+  $("glassSetting").value=settings.glass;
+  $("hardwareSetting").value=settings.hardware;
+  $("circuitSetting").value=settings.circuit;
+  $("animationSetting").classList.toggle("on",settings.animations);
+  $("animationSetting").setAttribute("aria-checked",String(settings.animations));
+  $("soundSetting").classList.toggle("on",settings.sound);
+  $("soundSetting").setAttribute("aria-checked",String(settings.sound));
+  $("thumbnailSetting").value=settings.thumbnail;
+  $("glassValue").textContent=settings.glass+"%";
+  $("hardwareValue").textContent=settings.hardware+"%";
+  $("circuitValue").textContent=settings.circuit+"%";
+}
+function updateSetting(key,value){
+  settings[key]=value;
+  applySettings();
+  saveSettings();
+}
+function toggleSetting(key){
+  updateSetting(key,!settings[key]);
+}
 
 function render(){
   const query=search.value.trim().toLowerCase();
-  const filtered=games.map((g,i)=>({...{name:g[0],category:g[1],icon:g[2],art:g[3],number:i+1}}))
-    .filter(g=>(activeCategory==="All"||g.category===activeCategory)&&
-      (g.name.toLowerCase().includes(query)||g.category.toLowerCase().includes(query)));
+  const filtered=games.map((g,i)=>({
+    name:g[0],category:g[1],icon:g[2],art:g[3],number:i+1
+  })).filter(g=>
+    (activeCategory==="All"||g.category===activeCategory)&&
+    (g.name.toLowerCase().includes(query)||g.category.toLowerCase().includes(query))
+  );
   grid.innerHTML="";
   count.textContent=filtered.length+" of 50 games";
   if(!filtered.length){
@@ -395,17 +693,13 @@ function render(){
   }
   filtered.forEach(g=>{
     const card=document.createElement("article");
-    card.className="game";
-    card.tabIndex=0;
+    card.className="game";card.tabIndex=0;
     card.setAttribute("role","button");
     card.setAttribute("aria-label","Open "+g.name);
     card.innerHTML=`
       <div class="game-number">#${String(g.number).padStart(2,"0")}</div>
-      <div class="thumb" style="--art:linear-gradient(145deg,${g.art})">
-        <div class="art-icon">${g.icon}</div>
-      </div>
-      <div class="game-name"></div>
-      <div class="game-category"></div>`;
+      <div class="thumb" style="--art:linear-gradient(145deg,${g.art})"><div class="art-icon">${g.icon}</div></div>
+      <div class="game-name"></div><div class="game-category"></div>`;
     card.querySelector(".game-name").textContent=g.name;
     card.querySelector(".game-category").textContent=g.category;
     card.addEventListener("click",()=>openGame(g));
@@ -415,29 +709,54 @@ function render(){
     grid.appendChild(card);
   });
 }
-
 function openGame(g){
-  document.getElementById("modalArt").textContent=g.icon;
-  document.getElementById("modalArt").style.setProperty("--art","linear-gradient(145deg,"+g.art+")");
-  document.getElementById("modalTitle").textContent=g.name;
-  document.getElementById("modalText").textContent=
-    "Game "+g.number+" of 50 · "+g.category+". This game is part of the MAIO library. Its playable version will be added during the game development stage.";
-  modal.classList.add("show");
-  document.getElementById("modalClose").focus();
+  $("modalArt").textContent=g.icon;
+  $("modalArt").style.setProperty("--art","linear-gradient(145deg,"+g.art+")");
+  $("modalTitle").textContent=g.name;
+  $("modalText").textContent="Game "+g.number+" of 50 · "+g.category+". This game is in the MAIO library. Its playable version will be added as we build the games.";
+  $("gameModal").classList.add("show");
+  $("modalBack").focus();
 }
-function closeModal(){modal.classList.remove("show")}
-document.getElementById("close").addEventListener("click",closeModal);
-document.getElementById("modalClose").addEventListener("click",closeModal);
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function closeGame(){$("gameModal").classList.remove("show")}
+function openSettings(){$("settingsOverlay").classList.add("show");$("closeSettings").focus()}
+function closeSettings(){$("settingsOverlay").classList.remove("show")}
+
+$("openSettings").addEventListener("click",openSettings);
+$("closeSettings").addEventListener("click",closeSettings);
+$("settingsOverlay").addEventListener("click",e=>{if(e.target===$("settingsOverlay"))closeSettings()});
+$("closeGame").addEventListener("click",closeGame);
+$("modalBack").addEventListener("click",closeGame);
+$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal"))closeGame()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeSettings();closeGame()}
+});
+
+$("themeSetting").addEventListener("change",e=>updateSetting("theme",e.target.value));
+$("glassSetting").addEventListener("input",e=>updateSetting("glass",Number(e.target.value)));
+$("hardwareSetting").addEventListener("input",e=>updateSetting("hardware",Number(e.target.value)));
+$("circuitSetting").addEventListener("input",e=>updateSetting("circuit",Number(e.target.value)));
+$("animationSetting").addEventListener("click",()=>toggleSetting("animations"));
+$("soundSetting").addEventListener("click",()=>toggleSetting("sound"));
+$("thumbnailSetting").addEventListener("change",e=>updateSetting("thumbnail",e.target.value));
+$("resetSettings").addEventListener("click",()=>{
+  settings={...defaults};applySettings();saveSettings();
+});
+
 search.addEventListener("input",render);
-document.getElementById("categories").addEventListener("click",e=>{
+$("categories").addEventListener("click",e=>{
   const button=e.target.closest("button[data-cat]");
   if(!button)return;
   activeCategory=button.dataset.cat;
   document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b===button));
   render();
 });
+
+if(window.matchMedia){
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",()=>{
+    if(settings.theme==="auto")applySettings();
+  });
+}
+applySettings();
 render();
 </script>
 </body>
